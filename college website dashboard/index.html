@@ -1,0 +1,2149 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JGS Group of Institutes | Premium Education</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --jgs-blue: #0a1128;
+      --jgs-blue-hover: #121f42;
+      --jgs-light-blue: #f0f4f8;
+      --jgs-gold: #cda434;
+      --jgs-dark: #050814;
+      --text-main: #1f2937;
+      --text-muted: #64748b;
+      --bg-body: #f4f7f9;
+      --bg-white: #ffffff;
+      --border-color: #e2e8f0;
+      --success: #059669;
+      --danger: #e11d48;
+      --warning: #d97706;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+      --shadow-gold: 0 10px 25px -5px rgba(205, 164, 52, 0.4);
+      --radius-md: 12px;
+      --radius-lg: 24px;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      transition: all 0.3s ease;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      color: var(--jgs-dark);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .text-success {
+      color: var(--success);
+    }
+
+    .text-danger {
+      color: var(--danger);
+    }
+
+    .text-jgs-blue {
+      color: var(--jgs-blue);
+    }
+
+    .text-jgs-gold {
+      color: var(--jgs-gold);
+    }
+
+    .text-white {
+      color: white;
+    }
+
+    .text-sm {
+      font-size: 0.875rem;
+    }
+
+    .text-xs {
+      font-size: 0.75rem;
+    }
+
+    .fw-bold {
+      font-weight: 700;
+    }
+
+    .text-uppercase {
+      text-transform: uppercase;
+    }
+
+    .flex {
+      display: flex;
+    }
+
+    .flex-col {
+      flex-direction: column;
+    }
+
+    .flex-wrap {
+      flex-wrap: wrap;
+    }
+
+    .flex-1 {
+      flex: 1;
+    }
+
+    .items-center {
+      align-items: center;
+    }
+
+    .items-start {
+      align-items: flex-start;
+    }
+
+    .justify-between {
+      justify-content: space-between;
+    }
+
+    .justify-center {
+      justify-content: center;
+    }
+
+    .gap-2 {
+      gap: 0.5rem;
+    }
+
+    .gap-3 {
+      gap: 0.75rem;
+    }
+
+    .gap-4 {
+      gap: 1rem;
+    }
+
+    .gap-6 {
+      gap: 1.5rem;
+    }
+
+    .gap-8 {
+      gap: 2rem;
+    }
+
+    .mb-1 {
+      margin-bottom: 0.25rem;
+    }
+
+    .mb-2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .mb-3 {
+      margin-bottom: 0.75rem;
+    }
+
+    .mb-4 {
+      margin-bottom: 1rem;
+    }
+
+    .mb-6 {
+      margin-bottom: 1.5rem;
+    }
+
+    .mb-8 {
+      margin-bottom: 2rem;
+    }
+
+    .mt-1 {
+      margin-top: 0.25rem;
+    }
+
+    .mt-4 {
+      margin-top: 1rem;
+    }
+
+    .mt-8 {
+      margin-top: 2rem;
+    }
+
+    .mt-10 {
+      margin-top: 2.5rem;
+    }
+
+    .ml-2 {
+      margin-left: 0.5rem;
+    }
+
+    .mr-1 {
+      margin-right: 0.25rem;
+    }
+
+    .mr-2 {
+      margin-right: 0.5rem;
+    }
+
+    .p-3 {
+      padding: 0.75rem;
+    }
+
+    .p-4 {
+      padding: 1rem;
+    }
+
+    .pb-2 {
+      padding-bottom: 0.5rem;
+    }
+
+    .pt-6 {
+      padding-top: 1.5rem;
+    }
+
+    .border-b {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .grid {
+      display: grid;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    .btn-blue {
+      background-color: var(--jgs-blue);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(10, 17, 40, 0.2);
+    }
+
+    .btn-blue:hover {
+      background-color: var(--jgs-blue-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37, #cda434);
+      color: #fff;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px -5px rgba(205, 164, 52, 0.5);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-white);
+      border-color: var(--jgs-blue);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      background-color: var(--bg-white);
+      border-color: var(--jgs-gold);
+      box-shadow: 0 0 0 4px rgba(205, 164, 52, 0.1);
+    }
+
+    .badge {
+      padding: 0.35rem 0.85rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--bg-body);
+      color: var(--text-main);
+      display: inline-block;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border-color);
+    }
+
+    .badge-success {
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--success);
+      border-color: transparent;
+    }
+
+    .badge-danger {
+      background: rgba(225, 29, 72, 0.1);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .badge-warning {
+      background: rgba(217, 119, 6, 0.1);
+      color: var(--warning);
+      border-color: transparent;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 1.25rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: var(--bg-white);
+      padding: 1rem 0;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover {
+      background: var(--bg-body);
+      color: var(--jgs-blue);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--jgs-dark) 0%, var(--jgs-blue) 60%, #1e3a8a 100%);
+      padding: 8rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(205, 164, 52, 0.15) 0%, transparent 60%);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(205, 164, 52, 0.15);
+      color: var(--jgs-gold);
+      border: 1px solid rgba(205, 164, 52, 0.3);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 2rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-body);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-line {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--jgs-gold), var(--jgs-blue));
+      border-radius: 2px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--jgs-dark);
+      color: white;
+      padding: 5rem 0 2rem;
+    }
+
+    .footer-link {
+      display: block;
+      color: #94a3b8;
+      margin-bottom: 0.75rem;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-link:hover {
+      color: var(--jgs-gold);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 17, 40, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: var(--bg-white);
+      width: 100%;
+      max-width: 550px;
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .toast {
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      background-color: var(--jgs-dark);
+    }
+
+    .toast.success {
+      background-color: var(--success);
+    }
+
+    .toast.error {
+      background-color: var(--danger);
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Calendar */
+    .calendar {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .calendar-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: var(--jgs-dark);
+      color: white;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.75rem 0;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .calendar-body {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 1px;
+      background: var(--border-color);
+    }
+
+    .calendar-day {
+      background: var(--bg-white);
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-height: 50px;
+      justify-content: center;
+    }
+
+    .empty-day {
+      background: #f8fafc;
+    }
+
+    .day-num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .status-p {
+      background: var(--success);
+    }
+
+    .status-a {
+      background: var(--danger);
+    }
+
+    .status-h {
+      background: var(--border-color);
+    }
+
+    /* Fixed Pay Btn */
+    .fixed-pay-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 50;
+      box-shadow: var(--shadow-gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: var(--shadow-gold);
+      }
+
+      50% {
+        box-shadow: 0 10px 40px rgba(205, 164, 52, 0.6);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="public-website">
+    <nav class="navbar">
+      <div class="container flex justify-between items-center">
+        <a href="#" class="flex items-center gap-3">
+          <img src="./nobglogo.png" alt="JGS Logo" style="height:50px;border-radius:12px;box-shadow:var(--shadow-sm);"
+            onerror="this.src='https://placehold.co/50x50/0a1128/cda434?text=JGS'" />
+          <div>
+            <div class="fw-bold text-jgs-blue" style="font-size:1.35rem;line-height:1.1;letter-spacing:-0.02em;">JGS
+              Group</div>
+            <div class="text-muted"
+              style="font-size:0.8rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;">of
+              Institutes</div>
+          </div>
+        </a>
+        <div class="nav-links">
+          <a href="#about" class="nav-link">About Us</a>
+          <a href="#academics" class="nav-link">Academics</a>
+          <a href="#admissions" class="nav-link">Admissions</a>
+          <a href="#achievements" class="nav-link">Achievements</a>
+          <a href="#placements" class="nav-link">Placements</a>
+        </div>
+        <button onclick="app.showLogin()" class="btn btn-blue">
+          <i class="fas fa-user-graduate"></i> Student Portal
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container" style="position:relative;z-index:2;">
+        <span class="hero-badge">Est. 1998 &nbsp;|&nbsp; NAAC A+ Accredited</span>
+        <h1 style="font-size:4.5rem;margin-bottom:1.5rem;line-height:1.1;color:#fff;">
+          JGS Group of Institutes<br />
+          <span
+            style="font-size:2.75rem;color:var(--jgs-gold);font-weight:400;font-family:Georgia,serif;font-style:italic;">Empowering
+            Minds from KG to PG</span>
+        </h1>
+        <p style="font-size:1.25rem;color:#cbd5e1;max-width:800px;margin:0 auto 3rem;font-weight:300;">
+          A legacy of excellence. We provide a holistic educational ecosystem, nurturing students from their
+          foundational school years to advanced post-graduate research.
+        </p>
+        <div class="flex justify-center gap-4 flex-wrap">
+          <a href="#admissions" class="btn btn-gold" style="font-size:1.1rem;padding:1.1rem 2.5rem;">Apply Now
+            2026</a>
+          <a href="#campus-video" class="btn"
+            style="background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);color:white;font-size:1.1rem;padding:1.1rem 2.5rem;">
+            <i class="fas fa-play-circle"></i> Watch Campus Tour
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section id="campus-video" class="section section-alt">
+      <div class="container text-center">
+        <div class="section-header">
+          <h2 class="section-title">Experience JGS Campus</h2>
+          <div class="section-line"></div>
+          <p class="text-muted" style="font-size:1.1rem;">Take a virtual tour of our state-of-the-art
+            facilities and vibrant student life.</p>
+        </div>
+        <div
+          style="max-width:900px;margin:0 auto;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:8px solid var(--bg-white);">
+          <video width="100%" controls loop autoplay >
+            <source src="./emp_.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="grid grid-2 gap-8 items-center">
+          <div>
+            <h2 class="section-title" style="text-align:left;margin-bottom:0.5rem;">A Complete Educational
+              Journey</h2>
+            <div class="section-line" style="margin-left:0;"></div>
+            <p class="mb-4 text-muted" style="font-size:1.1rem;">For over two decades, JGS Group of
+              Institutes has been a beacon of academic excellence.</p>
+            <p class="mb-8 text-muted" style="font-size:1.1rem;">Our integrated campus allows students to
+              begin in Kindergarten and progress through B.Tech and MBA programs.</p>
+            <div class="grid grid-2 gap-6">
+              <div class="flex items-center gap-3">
+                <div style="background:rgba(5,150,105,0.1);padding:10px;border-radius:50%;color:var(--success);">
+                  <i class="fas fa-award"></i>
+                </div>
+                <span class="fw-bold">25+ Years Legacy</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div style="background:rgba(5,150,105,0.1);padding:10px;border-radius:50%;color:var(--success);">
+                  <i class="fas fa-user-graduate"></i>
+                </div>
+                <span class="fw-bold">10,000+ Alumni</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div style="background:rgba(5,150,105,0.1);padding:10px;border-radius:50%;color:var(--success);">
+                  <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <span class="fw-bold">150+ Acres Campus</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div style="background:rgba(5,150,105,0.1);padding:10px;border-radius:50%;color:var(--success);">
+                  <i class="fas fa-microscope"></i>
+                </div>
+                <span class="fw-bold">Research Centers</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img src="./clg.png" alt="JGS Campus"
+              style="border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="academics" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Academic Excellence</h2>
+          <div class="section-line"></div>
+          <p class="text-muted" style="font-size:1.1rem;">Comprehensive education catering to every stage of
+            development.</p>
+        </div>
+        <div class="grid grid-3 gap-8">
+          <div class="card text-center">
+            <div
+              style="width:70px;height:70px;background:var(--bg-body);color:var(--jgs-blue);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin:0 auto 1.5rem;box-shadow:var(--shadow-sm);">
+              <i class="fas fa-child"></i>
+            </div>
+            <h3 class="mb-3">JGS School</h3>
+            <p class="text-muted mb-6">LKG to 10th Standard. Focus on foundational learning, creativity, and
+              moral values with modern smart-classrooms.</p>
+            <div class="fw-bold text-jgs-blue p-3"
+              style="border-radius:var(--radius-md);background:var(--jgs-light-blue);">CBSE & State
+              Syllabus</div>
+          </div>
+          <div class="card text-center"
+            style="transform:scale(1.05);z-index:10;border:2px solid var(--jgs-gold);box-shadow:var(--shadow-gold);">
+            <div
+              style="width:70px;height:70px;background:rgba(205,164,52,0.1);color:var(--jgs-gold);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin:0 auto 1.5rem;">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3 class="mb-3">Undergraduate</h3>
+            <p class="text-muted mb-6">4-Year Engineering degrees. Industry-aligned curriculum with hands-on
+              labs and project-based learning.</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span class="badge">CSE</span><span class="badge">ECE</span><span class="badge">AI&ML</span><span
+                class="badge">MECH</span>
+            </div>
+          </div>
+          <div class="card text-center">
+            <div
+              style="width:70px;height:70px;background:rgba(5,150,105,0.1);color:var(--success);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin:0 auto 1.5rem;">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h3 class="mb-3">Postgraduate</h3>
+            <p class="text-muted mb-6">M.Tech and MBA programs designed for specialized research and
+              corporate leadership development.</p>
+            <div class="fw-bold text-success p-3"
+              style="border-radius:var(--radius-md);background:rgba(5,150,105,0.05);">Advanced Research
+              Grants</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Admissions 2026-27</h2>
+          <div class="section-line"></div>
+          <p class="text-muted" style="font-size:1.1rem;">Multiple pathways for admission across all our
+            institutions.</p>
+        </div>
+        <div class="card" style="padding:0;overflow:hidden;">
+          <div class="grid grid-2">
+            <div style="padding:3rem;">
+              <h3 class="mb-6">Engineering Admission Modes</h3>
+              <ul style="list-style:none;padding-left:0;">
+                <li class="mb-4 flex gap-4 items-start">
+                  <div style="background:rgba(205,164,52,0.1);padding:8px;border-radius:50%;color:var(--jgs-gold);">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div><strong style="color:var(--jgs-dark);font-size:1.1rem;">EAMCET
+                      Quota:</strong><br /><span class="text-muted">Based on state rank. Fee
+                      reimbursement applicable.</span></div>
+                </li>
+                <li class="mb-4 flex gap-4 items-start">
+                  <div style="background:rgba(205,164,52,0.1);padding:8px;border-radius:50%;color:var(--jgs-gold);">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div><strong style="color:var(--jgs-dark);font-size:1.1rem;">Management
+                      Quota:</strong><br /><span class="text-muted">Direct admission based on
+                      merit in 10+2.</span></div>
+                </li>
+                <li class="flex gap-4 items-start">
+                  <div style="background:rgba(205,164,52,0.1);padding:8px;border-radius:50%;color:var(--jgs-gold);">
+                    <i class="fas fa-check"></i>
+                  </div>
+                  <div><strong style="color:var(--jgs-dark);font-size:1.1rem;">JGS
+                      Scholarship:</strong><br /><span class="text-muted">100% free seat for top
+                      100 test scorers.</span></div>
+                </li>
+              </ul>
+            </div>
+            <div
+              style="background:var(--jgs-dark);color:white;padding:3rem;display:flex;flex-direction:column;justify-content:center;text-align:center;">
+              <div
+                style="width:80px;height:80px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;color:var(--jgs-gold);">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h3 class="mb-2" style="color:white;">Need Admission Help?</h3>
+              <p class="mb-6" style="color:#94a3b8;">Contact our premium counseling desk for campus tours
+                and fee structures.</p>
+              <div class="fw-bold text-jgs-gold" style="font-size:2rem;letter-spacing:0.05em;">
+                1800-123-4567</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Campus Achievements</h2>
+          <div class="section-line"></div>
+          <p class="text-muted">Celebrating excellence in academics and athletics.</p>
+        </div>
+        <h3 class="mb-6 text-center">⭐ Star Achievers</h3>
+        <div class="grid grid-4 gap-6 mb-8">
+          <div class="card text-center p-4">
+            <img src="./siddu.jpeg"
+              style="width:100px;height:100px;border-radius:50%;margin:0 auto 1rem;border:3px solid var(--jgs-blue);" />
+            <h4 class="mb-1"> Siddu </h4>
+            <p class="text-muted" style="font-size:0.875rem;margin-bottom:0.5rem;">CSE (Class of 2025)</p>
+            <div class="badge badge-success">Google - 90 LPA</div>
+          </div>
+          <div class="card text-center p-4">
+            <img src="./priyapatel.png"
+              style="width:100px;height:100px;border-radius:50%;margin:0 auto 1rem;border:3px solid var(--jgs-blue);" />
+            <h4 class="mb-1">Priya Patel</h4>
+            <p class="text-muted" style="font-size:0.875rem;margin-bottom:0.5rem;">AI & ML (Class of 2025)
+            </p>
+            <div class="badge badge-success">Microsoft - 42 LPA</div>
+          </div>
+          <div class="card text-center p-4">
+            <img src="./jayasimha.png"
+              style="width:100px;height:100px;border-radius:50%;margin:0 auto 1rem;border:3px solid var(--jgs-gold);" />
+            <h4 class="mb-1"> Jayasimha </h4>
+            <p class="text-muted" style="font-size:0.875rem;margin-bottom:0.5rem;">ECE (Class of 2024)</p>
+            <div class="badge badge-warning">Gold Medalist - Univ</div>
+          </div>
+          <div class="card text-center p-4">
+            <img src="./sneha.png"
+              style="width:100px;height:100px;border-radius:50%;margin:0 auto 1rem;border:3px solid var(--jgs-gold);" />
+            <h4 class="mb-1">Sneha Reddy</h4>
+            <p class="text-muted" style="font-size:0.875rem;margin-bottom:0.5rem;">MBA (Class of 2025)</p>
+            <div class="badge badge-warning">Hackathon Winner</div>
+          </div>
+        </div>
+        <div class="grid grid-3 gap-6">
+          <div class="card flex items-center gap-4">
+            <div style="font-size:2.5rem;color:var(--jgs-gold);"><i class="fas fa-trophy"></i></div>
+            <div>
+              <h4 class="mb-1">State Cricket Champions</h4>
+              <p class="text-muted" style="font-size:0.875rem;">Inter-University Cup 2025</p>
+            </div>
+          </div>
+          <div class="card flex items-center gap-4">
+        <h3 class="mb-6 text-center mt-8">🏆 Sports Records & Championships</h3>
+            <div style="font-size:2.5rem;color:#cbd5e1;"><i class="fas fa-medal"></i></div>
+            <div>
+              <h4 class="mb-1">Athletics Silver Medal</h4>
+              <p class="text-muted" style="font-size:0.875rem;">National Games (100m Sprint)</p>
+            </div>
+          </div>
+          <div class="card flex items-center gap-4">
+            <div style="font-size:2.5rem;color:var(--jgs-gold);"><i class="fas fa-basketball-ball"></i>
+            </div>
+            <div>
+              <h4 class="mb-1">Basketball Zonal Winners</h4>
+              <p class="text-muted" style="font-size:0.875rem;">South Zone Tournament 2024</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="placements" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Stellar Placements</h2>
+          <div class="section-line"></div>
+          <p class="text-muted">Our Placement Cell ensures top-tier global career opportunities.</p>
+        </div>
+        <div class="grid grid-3 gap-8 text-center mb-8">
+          <div class="card">
+            <div class="text-jgs-gold fw-bold mb-2" style="font-size:3rem;"> 90 <span
+                style="font-size:1.25rem;">LPA</span></div>
+            <div class="fw-bold text-muted">Highest Package</div>
+          </div>
+          <div class="card">
+            <div class="text-jgs-blue fw-bold mb-2" style="font-size:3rem;">12.5 <span
+                style="font-size:1.25rem;">LPA</span></div>
+            <div class="fw-bold text-muted">Average Package</div>
+          </div>
+          <div class="card">
+            <div class="text-success fw-bold mb-2" style="font-size:3rem;">350+</div>
+            <div class="fw-bold text-muted">Recruiters Visited</div>
+          </div>
+        </div>
+        <h3 class="text-center mb-6 mt-8">Top Corporate Partners</h3>
+        <div class="flex flex-wrap justify-center gap-4">
+          <div class="card p-4 fw-bold flex items-center gap-2"><i class="fab fa-microsoft text-jgs-blue"></i>
+            Microsoft</div>
+          <div class="card p-4 fw-bold flex items-center gap-2"><i class="fab fa-google text-danger"></i>
+            Google</div>
+          <div class="card p-4 fw-bold flex items-center gap-2"><i class="fab fa-amazon text-jgs-gold"></i>
+            Amazon</div>
+          <div class="card p-4 fw-bold flex items-center gap-2"><i class="fab fa-apple"></i> Apple</div>
+          <div class="card p-4 fw-bold">IBM</div>
+          <div class="card p-4 fw-bold">TCS</div>
+          <div class="card p-4 fw-bold">Infosys</div>
+          <div class="card p-4 fw-bold">Wipro</div>
+          <div class="card p-4 fw-bold">Accenture</div>
+          <div class="card p-4 fw-bold">Deloitte</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container grid grid-3 gap-8">
+        <div>
+          <div class="fw-bold mb-4 flex items-center gap-3" style="font-size:1.75rem;color:white;">
+            <img src="./nobglogo.png" alt="JGS Logo" style="height:45px;border-radius:8px;"
+              onerror="this.src='https://placehold.co/45x45/0a1128/cda434?text=JGS'" />
+            JGS Group
+          </div>
+          <p style="color:#94a3b8;font-weight:300;">Empowering the next generation of leaders from KG to PG
+            through premium education.</p>
+        </div>
+        <div>
+          <h4 class="mb-4 text-white">Quick Links</h4>
+          <a href="#about" class="footer-link">About Heritage</a>
+          <a href="#admissions" class="footer-link">Admissions 2026</a>
+          <a href="#placements" class="footer-link">Global Placements</a>
+        </div>
+        <div>
+          <h4 class="mb-4 text-white">Administration</h4>
+          <p class="mb-6" style="color:#94a3b8;"><i class="fas fa-shield-alt text-jgs-gold"></i> Secure Staff
+            Access</p>
+          <a href="admin.html" class="btn btn-outline"
+            style="color:var(--jgs-gold);border-color:var(--jgs-gold);width:100%;border-radius:8px;">Staff
+            Portal &rarr;</a>
+        </div>
+      </div>
+      <div class="container mt-8 pt-6"
+        style="border-top:1px solid rgba(255,255,255,0.1);text-align:center;color:#64748b;font-size:0.875rem;">
+        &copy; 2026 JGS Group of Institutes. All rights reserved.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Student Login Modal -->
+  <div id="student-login-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <button onclick="app.hideLogin()"
+        style="position:absolute;top:1.5rem;right:1.5rem;font-size:1.25rem;color:var(--text-muted);">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="text-center mb-6">
+        <img src="./nobglogo.png" alt="JGS Logo"
+          style="height:80px;margin:0 auto 1.5rem;display:block;border-radius:16px;box-shadow:var(--shadow-sm);"
+          onerror="this.src='https://placehold.co/80x80/0a1128/cda434?text=JGS'" />
+        <h2 style="margin-bottom:0.5rem;">Student Portal</h2>
+        <p class="text-muted text-sm">Secure Academic Access</p>
+      </div>
+      <form onsubmit="app.handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">JGS Roll Number</label>
+          <input type="text" id="login-id" class="form-control" placeholder="e.g. JGS2026001" required />
+        </div>
+        <div class="form-group mb-6">
+          <label class="form-label">Password</label>
+          <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-blue" style="width:100%;padding:1rem;">
+          Authenticate <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+        <!-- <div
+          style="margin-top:2rem;padding:1rem;background:var(--bg-body);border-radius:var(--radius-md);font-size:0.8rem;color:var(--text-muted);text-align:center;border:1px dashed var(--border-color);">
+          <strong>Testing Credentials:</strong><br />
+          Roll No: <strong>JGS2026001</strong> to <strong>JGS2026020</strong><br />
+          Password: <strong>password123</strong>
+        </div> -->
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Dashboard -->
+  <div id="student-portal" class="hidden" style="background:var(--bg-body);min-height:100vh;">
+    <nav
+      style="background:var(--jgs-dark);color:white;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-lg);">
+      <div class="fw-bold flex items-center gap-3" style="font-size:1.25rem;">
+        <img src="./nobglogo.png" alt="JGS Logo" style="height:35px;border-radius:6px;"
+          onerror="this.src='https://placehold.co/35x35/0a1128/cda434?text=JGS'" />
+        JGS Workspace
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3" style="border-right:1px solid rgba(255,255,255,0.2);padding-right:1rem;">
+          <div style="text-align:right;">
+            <div id="portal-user-name" class="fw-bold" style="font-size:0.9rem;">Student</div>
+            <div class="text-jgs-gold" style="font-size:0.75rem;">Active Session</div>
+          </div>
+        </div>
+        <button onclick="app.logout()" class="btn btn-outline btn-sm"
+          style="color:rgb(243, 10, 10);border-color:rgba(255,255,255,0.3);border-radius:8px;">
+          <i class="fas fa-power-off"></i> Logout
+        </button>
+      </div>
+    </nav>
+
+    <div class="container" style="padding-top:3rem;padding-bottom:5rem;">
+      <!-- Profile Header -->
+      <div class="card mb-8 flex flex-wrap items-center gap-8"
+        style="background:linear-gradient(to right,#ffffff,#f8fafc);border-left:6px solid var(--jgs-blue);">
+        <div class="flex flex-col items-center gap-3">
+          <div
+            style="width:130px;height:130px;background:var(--bg-body);border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;border:4px solid var(--bg-white);box-shadow:var(--shadow);position:relative;"
+            id="portal-photo-container">
+            <i class="fas fa-user text-muted" style="font-size:4rem;" id="portal-placeholder-icon"></i>
+            <img id="portal-student-photo" src="" class="hidden" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+          <div style="width:100%;text-align:center;display:flex;gap:0.5rem;justify-content:center;">
+            <label for="photo-upload" class="btn btn-outline btn-sm"
+              style="cursor:pointer;padding:0.4rem;border-radius:8px;" title="Upload Photo">
+              <i class="fas fa-camera"></i>
+            </label>
+            <input type="file" id="photo-upload" class="hidden" accept="image/*"
+              onchange="app.handlePhotoUpload(event)" />
+            <button onclick="app.openEditProfile()" class="btn btn-outline btn-sm"
+              style="padding:0.4rem;border-radius:8px;" title="Edit Profile">
+              <i class="fas fa-pen"></i>
+            </button>
+          </div>
+        </div>
+        <div style="flex:1;">
+          <h2 id="portal-full-name" style="margin-bottom:0.5rem;font-size:2rem;">Student Name</h2>
+          <div class="flex flex-wrap gap-6 text-muted mb-4" style="font-size:0.95rem;">
+            <span class="flex items-center gap-2"><i class="fas fa-fingerprint text-jgs-gold"></i><strong id="portal-id"
+                class="text-main">ID</strong></span>
+            <span class="flex items-center gap-2"><i class="fas fa-graduation-cap text-jgs-blue"></i><span><strong
+                  id="portal-course">Course</strong> in <strong id="portal-branch">Branch</strong></span></span>
+          </div>
+          <div class="flex flex-wrap gap-3 mb-6">
+            <span class="badge">Semester <span id="portal-sem">1</span></span>
+            <span class="badge" id="portal-adm">Type</span>
+            <span class="badge"><i class="fas fa-building"></i> <span id="portal-hostel">Status</span></span>
+            <span class="badge"><i class="fas fa-bus"></i> <span id="portal-transport">Status</span></span>
+          </div>
+          <div
+            style="max-width:450px;background:var(--bg-white);padding:1rem;border-radius:var(--radius-md);box-shadow:var(--shadow-sm);border:1px solid var(--border-color);">
+            <div class="flex justify-between text-xs text-muted mb-2 fw-bold text-uppercase">
+              <span id="portal-degree-sem-text">Degree Progress</span>
+              <span id="portal-degree-progress-text" class="text-jgs-blue">12%</span>
+            </div>
+            <div style="height:8px;background:var(--border-color);border-radius:4px;overflow:hidden;">
+              <div id="portal-degree-progress-bar"
+                style="height:100%;background:linear-gradient(90deg,var(--jgs-blue),#3b82f6);width:12%;transition:width 1s ease-in-out;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-3 gap-8 mb-8">
+        <!-- Attendance + Notices -->
+        <div class="card flex flex-col justify-between" style="grid-column:span 2;padding:2.5rem;">
+          <div>
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h3 style="margin:0;color:var(--jgs-dark);">Attendance Tracker</h3>
+                <p class="text-muted text-sm mt-1">May 2026 Overview</p>
+              </div>
+              <div
+                style="background:rgba(5,150,105,0.1);padding:10px 20px;border-radius:var(--radius-md);border:1px solid rgba(5,150,105,0.2);">
+                <h2 style="margin:0;font-size:2rem;color:var(--success);" id="portal-attendance">0%</h2>
+              </div>
+            </div>
+            <div class="calendar">
+              <div class="calendar-header">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+              </div>
+              <div class="calendar-body" id="calendar-body"></div>
+            </div>
+            <div class="flex justify-center gap-6 mt-4 text-sm fw-bold text-muted">
+              <div class="flex items-center gap-2">
+                <div class="status-dot status-p"></div>Present
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="status-dot status-a"></div>Absent
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="status-dot status-h"></div>Holiday
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border-color);padding-top:2rem;margin-top:2rem;">
+            <h4 class="mb-4">Recent College Notices</h4>
+            <div class="grid grid-2 gap-4">
+              <div class="flex gap-4 items-start p-4"
+                style="background:var(--bg-body);border-radius:var(--radius-md);border:1px solid var(--border-color);">
+                <div
+                  style="background:var(--bg-white);color:var(--jgs-blue);width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-sm);">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <div><strong style="font-size:0.95rem;display:block;margin-bottom:0.2rem;color:var(--jgs-dark);">Library
+                    Status</strong><span class="text-muted" style="font-size:0.85rem;">No books due.
+                    Central Library open till 8 PM.</span></div>
+              </div>
+              <div class="flex gap-4 items-start p-4"
+                style="background:rgba(217,119,6,0.05);border-radius:var(--radius-md);border:1px solid rgba(217,119,6,0.2);">
+                <div
+                  style="background:var(--bg-white);color:var(--jgs-gold);width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-sm);">
+                  <i class="fas fa-bullhorn"></i>
+                </div>
+                <div><strong style="font-size:0.95rem;display:block;margin-bottom:0.2rem;color:var(--jgs-dark);">Exam
+                    Schedule</strong><span class="text-muted" style="font-size:0.85rem;">Practicals
+                    timetable released. View on board.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CGPA + Fee -->
+        <div class="flex flex-col gap-6">
+          <div class="card text-center flex-1 flex flex-col justify-center items-center"
+            style="padding:2.5rem;background:linear-gradient(135deg,var(--jgs-dark) 0%,var(--jgs-blue) 100%);color:white;">
+            <div
+              style="width:60px;height:60px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem;color:var(--jgs-gold);">
+              <i class="fas fa-award"></i>
+            </div>
+            <p class="mb-2 fw-bold text-uppercase" style="font-size:0.8rem;color:#94a3b8;">Cumulative GPA
+            </p>
+            <h2 style="font-size:4rem;line-height:1;margin-bottom:0;color:white;" id="portal-cgpa">0.00</h2>
+          </div>
+          <div class="card text-center flex-1 flex flex-col justify-center items-center"
+            style="padding:2.5rem;border-top:4px solid var(--danger);">
+            <div
+              style="width:50px;height:50px;background:rgba(225,29,72,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:1rem;color:var(--danger);">
+              <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <p class="text-muted mb-2 fw-bold text-uppercase" style="font-size:0.8rem;">Outstanding Dues</p>
+            <h2 class="text-danger" style="font-size:3rem;line-height:1;margin-bottom:0.5rem;" id="portal-fee-due">₹0
+            </h2>
+            <span class="badge badge-success mt-2" id="portal-fee-paid">Total Paid: ₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Transcript -->
+      <div class="card mb-8">
+        <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
+          <div>
+            <h3 style="margin:0;color:var(--jgs-dark);">Academic Transcript</h3>
+            <p class="text-muted text-sm mt-1">Select semester to view grades</p>
+          </div>
+          <div class="flex gap-3 items-center">
+            <span class="badge badge-success" style="font-size:1rem;padding:0.5rem 1rem;">SGPA: <span
+                id="portal-sgpa">0.00</span></span>
+            <select id="portal-sem-select" class="form-control"
+              style="width:auto;padding:0.5rem 1rem;font-weight:bold;border-radius:50px;"
+              onchange="app.renderSemesterResult()"></select>
+            <div style="width:1px;height:30px;background:var(--border-color);margin:0 0.5rem;"></div>
+            <button class="btn btn-outline btn-sm" style="border-radius:8px;"
+              onclick="app.openExamActionModal('revaluation')" title="Revaluation"><i class="fas fa-redo"></i></button>
+            <button class="btn btn-outline btn-sm" style="border-radius:8px;"
+              onclick="app.openExamActionModal('reappear')" title="Re-appear"><i class="fas fa-pencil-alt"></i></button>
+          </div>
+        </div>
+        <div class="table-container" style="border:none;margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Title</th>
+                <th class="text-center">Mid 1</th>
+                <th class="text-center">Mid 2</th>
+                <th class="text-center">Internal</th>
+                <th class="text-center">External</th>
+                <th class="text-center">Total</th>
+                <th class="text-center">Grade</th>
+                <th>Credits</th>
+              </tr>
+            </thead>
+            <tbody id="portal-marks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-3 gap-8 mb-8">
+        <!-- Timetable -->
+        <div class="card" style="grid-column:span 2;">
+          <div class="flex justify-between items-center mb-6">
+            <h3 style="margin:0;">Class Schedule</h3>
+            <span class="badge" style="background:var(--jgs-light-blue);color:var(--jgs-blue);"><i
+                class="fas fa-calendar-day"></i> <span id="current-day-badge">Today</span></span>
+          </div>
+          <div class="table-container" style="border:none;margin:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Subject</th>
+                  <th>Room</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quick Services -->
+        <div class="flex flex-col gap-6">
+          <div class="card" style="padding:2rem;">
+            <h4 class="mb-4 text-jgs-dark">Quick Services</h4>
+            <div class="flex flex-col gap-3">
+              <button class="btn btn-blue"
+                style="justify-content:flex-start;width:100%;border-radius:12px;box-shadow:none;"
+                onclick="app.generateIDCard()">
+                <div style="width:25px;"><i class="fas fa-id-badge"></i></div> View Digital ID Card
+              </button>
+              <button class="btn btn-outline"
+                style="justify-content:flex-start;width:100%;border-radius:12px;border-color:var(--jgs-gold);color:var(--jgs-gold);"
+                onclick="app.generateHallTicket()">
+                <div style="width:25px;"><i class="fas fa-ticket-alt"></i></div> Download Hall Ticket
+              </button>
+              <button class="btn btn-outline" style="justify-content:flex-start;width:100%;border-radius:12px;"
+                onclick="utils.toast('Fee Receipt downloaded successfully!')">
+                <div style="width:25px;"><i class="fas fa-file-download"></i></div> Download Fee Receipt
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="fixed-pay-btn" class="btn btn-gold fixed-pay-btn" onclick="app.openPaymentModal()">
+      <i class="fas fa-bolt"></i> Pay Outstanding Dues
+    </button>
+  </div>
+
+  <!-- Payment Modal -->
+  <div id="payment-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width:420px;text-align:center;">
+      <button onclick="document.getElementById('payment-modal').classList.add('hidden')"
+        style="position:absolute;top:1.5rem;right:1.5rem;color:var(--text-muted);font-size:1.25rem;"><i
+          class="fas fa-times"></i></button>
+      <div
+        style="width:70px;height:70px;background:rgba(5,150,105,0.1);color:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.75rem;margin:0 auto 1.5rem;">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <h2 class="mb-2">Secure Payment</h2>
+      <p class="text-muted mb-6">Total outstanding: <strong class="text-danger" style="font-size:1.1rem;"
+          id="payment-due-display">₹0</strong></p>
+      <div class="form-group text-left mb-6">
+        <label class="form-label">Enter Amount to Pay (₹)</label>
+        <input type="number" id="payment-amount" class="form-control"
+          style="font-size:1.25rem;font-weight:bold;text-align:center;" min="1" required />
+      </div>
+      <button onclick="app.processPayment()" class="btn btn-blue" style="width:100%;padding:1rem;"><i
+          class="fas fa-lock mr-2"></i> Process Payment</button>
+      <p class="text-muted mt-4 text-xs"><i class="fas fa-shield-alt"></i> Secured by 256-bit SSL Encryption</p>
+    </div>
+  </div>
+
+  <!-- Exam Action Modal -->
+  <div id="exam-action-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width:480px;">
+      <button onclick="document.getElementById('exam-action-modal').classList.add('hidden')"
+        style="position:absolute;top:1.5rem;right:1.5rem;color:var(--text-muted);font-size:1.25rem;"><i
+          class="fas fa-times"></i></button>
+      <h2 id="exam-action-title" class="mb-2">Apply</h2>
+      <p class="text-muted mb-6" id="exam-action-desc">Select subjects</p>
+      <form onsubmit="app.confirmExamAction(event)">
+        <input type="hidden" id="exam-action-type" />
+        <div class="form-group mb-6" id="exam-action-subjects"
+          style="max-height:250px;overflow-y:auto;background:var(--bg-body);padding:1rem;border-radius:var(--radius-md);border:1px solid var(--border-color);">
+        </div>
+        <div class="flex justify-between items-center mb-6 p-4"
+          style="background:rgba(205,164,52,0.05);border-radius:var(--radius-md);border:1px dashed var(--jgs-gold);">
+          <strong class="text-jgs-dark">Total Registration Fee:</strong>
+          <strong class="text-jgs-gold" style="font-size:1.5rem;" id="exam-action-total">₹0</strong>
+        </div>
+        <div class="flex gap-4">
+          <button type="button" class="btn btn-outline" style="flex:1;border-radius:12px;"
+            onclick="document.getElementById('exam-action-modal').classList.add('hidden')">Cancel</button>
+          <button type="submit" class="btn btn-gold" style="flex:1.5;border-radius:12px;"><i class="fas fa-check"></i>
+            Add to Dues</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ID Card Modal -->
+  <div id="id-card-modal" class="modal-overlay hidden">
+    <div class="modal-content"
+      style="max-width:850px;width:100%;padding:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;border:none;overflow:visible;">
+      <div style="transform:scale(0.9);transform-origin:center;">
+        <div id="print-id-card"
+          style="width:800px;height:560px;background:white;position:relative;overflow:hidden;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,0.3);font-family:'Inter',sans-serif;display:flex;flex-direction:column;border:2px solid var(--border-color);">
+          <div
+            style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.03;z-index:0;pointer-events:none;">
+            <i class="fas fa-university" style="font-size:350px;color:var(--jgs-blue);"></i>
+          </div>
+          <div
+            style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:60px;height:12px;background:#f1f5f9;border-radius:10px;box-shadow:inset 0 2px 4px rgba(0,0,0,0.1);z-index:20;border:1px solid #e2e8f0;">
+          </div>
+          <div
+            style="background:linear-gradient(to right,var(--jgs-dark),var(--jgs-blue));color:white;padding:30px 40px 20px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10;border-bottom:4px solid var(--jgs-gold);">
+            <div style="display:flex;align-items:center;gap:20px;">
+              <div
+                style="background:white;padding:5px;border-radius:8px;display:flex;align-items:center;justify-content:center;width:70px;height:70px;box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+                <img src="./nobglogo.png" alt="Logo"
+                  style="max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;"
+                  onerror="this.src='https://placehold.co/60x60/ffffff/0a1128?text=JGS'" />
+              </div>
+              <div>
+                <h1 style="margin:0;font-size:2.2rem;font-weight:800;letter-spacing:1px;color:white;">
+                  JGS GROUP</h1>
+                <div style="font-size:0.85rem;font-weight:600;letter-spacing:2px;color:#cbd5e1;margin-top:2px;">
+                  OF INSTITUTIONS</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div
+                style="background:rgba(255,255,255,0.1);padding:5px 15px;border-radius:50px;border:1px solid rgba(255,255,255,0.2);display:inline-block;margin-bottom:8px;">
+                <span style="color:var(--jgs-gold);font-weight:700;font-size:0.8rem;letter-spacing:1px;">STUDENT
+                  IDENTITY CARD</span>
+              </div>
+              <div style="font-size:0.75rem;font-weight:600;letter-spacing:1px;color:#cbd5e1;">EST. 1998 |
+                INDIA</div>
+            </div>
+          </div>
+          <div style="display:flex;padding:30px 40px;gap:40px;position:relative;z-index:10;flex:1;">
+            <div style="width:160px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+              <div
+                style="width:140px;height:170px;border-radius:8px;padding:4px;background:white;border:2px solid var(--jgs-gold);box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow:hidden;margin-bottom:15px;">
+                <img id="id-photo" src="" style="width:100%;height:100%;object-fit:cover;border-radius:4px;" />
+              </div>
+              <div
+                style="width:100%;background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;text-align:center;">
+                <div
+                  style="height:30px;width:100%;background:repeating-linear-gradient(to right,#000 0,#000 2px,transparent 2px,transparent 4px,#000 4px,#000 7px,transparent 7px,transparent 9px,#000 9px,#000 11px,transparent 11px,transparent 14px);">
+                </div>
+                <div id="id-barcode-text"
+                  style="font-size:0.75rem;font-weight:700;margin-top:6px;letter-spacing:1px;color:var(--jgs-dark);">
+                </div>
+              </div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+              <table style="width:100%;font-size:0.95rem;border-collapse:separate;border-spacing:0 8px;">
+                <tbody>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;width:140px;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      Student ID</td>
+                    <td style="font-weight:800;color:var(--jgs-blue);font-size:1.1rem;">: <span id="id-roll"
+                        class="ml-2"></span></td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      Name</td>
+                    <td style="font-weight:800;color:var(--jgs-dark);text-transform:uppercase;">:
+                      <span id="id-name" class="ml-2"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      Father's Name</td>
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase;">:
+                      <span id="id-father" class="ml-2"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      Course & Branch</td>
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase;">:
+                      <span id="id-course" class="ml-2"></span> - <span id="id-branch"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      Year / Sem</td>
+                    <td style="font-weight:700;color:var(--text-main);text-transform:uppercase;">:
+                      <span id="id-year-sem" class="ml-2"></span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      D.O.B & Blood</td>
+                    <td style="font-weight:700;color:var(--text-main);">: <span class="ml-2">15-08-2005</span> <span
+                        style="margin:0 10px;color:var(--border-color);">|</span> <span id="id-blood"
+                        class="text-danger fw-bold">O+</span></td>
+                  </tr>
+                  <tr>
+                    <td
+                      style="color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.8rem;letter-spacing:0.5px;">
+                      Contact</td>
+                    <td style="font-weight:700;color:var(--text-main);">: <span id="id-phone" class="ml-2"></span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              style="width:130px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex-shrink:0;">
+              <div
+                style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;width:100%;text-align:center;margin-bottom:20px;">
+                <div
+                  style="font-size:0.7rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">
+                  Valid Upto</div>
+                <div style="font-weight:800;color:var(--success);font-size:0.95rem;">31-05-2027</div>
+              </div>
+              <div style="border:2px solid var(--border-color);border-radius:8px;padding:5px;background:white;">
+                <img id="id-qr-code" src="" style="width:100px;height:100px;display:block;" alt="QR Code" />
+              </div>
+            </div>
+          </div>
+          <div
+            style="background:#f8fafc;padding:15px 40px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:10;">
+            <div style="color:var(--text-muted);font-size:0.85rem;display:flex;gap:20px;font-weight:500;">
+              <span><i class="fas fa-globe text-jgs-gold mr-1"></i> www.jgsinstitutes.edu.in</span>
+              <span><i class="fas fa-phone text-jgs-gold mr-1"></i> 1800-123-4567</span>
+            </div>
+            <div style="text-align:center;">
+              <div
+                style="font-family:'Brush Script MT','Lucida Handwriting',cursive;font-size:1.8rem;color:var(--jgs-blue);line-height:0.8;margin-bottom:5px;transform:rotate(-3deg);">
+                Ramanathan</div>
+              <div
+                style="font-weight:700;color:var(--text-muted);border-top:1px solid var(--border-color);padding:4px 15px 0;font-size:0.7rem;letter-spacing:1px;">
+                AUTHORISED SIGNATORY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="width:765px;padding:15px 20px;background:white;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-top:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+        <button class="btn btn-outline" style="border-radius:8px;padding:0.6rem 1.2rem;"
+          onclick="document.getElementById('id-card-modal').classList.add('hidden')">Close Preview</button>
+        <button class="btn btn-blue" style="border-radius:8px;padding:0.6rem 1.2rem;" onclick="app.printIDCard()"><i
+            class="fas fa-print mr-2"></i> Print Official ID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hall Ticket Modal -->
+  <div id="hall-ticket-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width:650px;padding:0;overflow:hidden;background:white;border-radius:8px;">
+      <div style="padding:2rem;text-align:center;border-bottom:3px solid var(--jgs-dark);">
+        <button onclick="document.getElementById('hall-ticket-modal').classList.add('hidden')"
+          style="position:absolute;top:1rem;right:1rem;font-size:1.2rem;color:#333;"><i
+            class="fas fa-times"></i></button>
+        <div class="flex items-center justify-center gap-4 mb-2">
+          <img src="./nobglogo.png" alt="Logo" style="height:50px;border-radius:6px;"
+            onerror="this.src='https://placehold.co/50x50/0a1128/cda434?text=JGS'" />
+          <h2 style="margin:0;text-transform:uppercase;letter-spacing:1px;color:var(--jgs-dark);">JGS Group of
+            Institutes</h2>
+        </div>
+        <p style="margin:0;font-weight:bold;color:var(--jgs-blue);letter-spacing:0.5px;">END SEMESTER
+          EXAMINATION HALL TICKET</p>
+      </div>
+      <div style="padding:2.5rem;">
+        <div class="flex gap-6 mb-8 items-start">
+          <div style="flex:1;font-size:0.95rem;">
+            <p class="mb-3 border-b pb-2"><strong>Student Name:</strong> <span id="ht-name" class="ml-2"></span></p>
+            <p class="mb-3 border-b pb-2"><strong>Roll Number:</strong> <span id="ht-roll"
+                class="ml-2 fw-bold text-jgs-blue"></span></p>
+            <p class="mb-3 border-b pb-2"><strong>Course/Branch:</strong> <span id="ht-branch" class="ml-2"></span></p>
+            <p class="mb-3 border-b pb-2"><strong>Semester:</strong> <span id="ht-sem" class="ml-2"></span>
+            </p>
+            <p><strong>Exam Center:</strong> <span class="ml-2">JGS Main Campus, Block B</span></p>
+          </div>
+          <div
+            style="width:110px;height:130px;border:2px solid var(--jgs-dark);padding:4px;background:white;border-radius:4px;">
+            <img id="ht-photo" src="" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+        </div>
+        <div class="table-container" style="margin:0;border:1px solid #000;border-radius:0;">
+          <table style="border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th style="border:1px solid #000;background:#f0f0f0;color:#000;">Date</th>
+                <th style="border:1px solid #000;background:#f0f0f0;color:#000;">Time</th>
+                <th style="border:1px solid #000;background:#f0f0f0;color:#000;">Subject Code & Title
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="border:1px solid #000;">15-Nov-2026</td>
+                <td style="border:1px solid #000;">10:00 AM - 01:00 PM</td>
+                <td style="border:1px solid #000;font-weight:bold;">SUB-101</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000;">17-Nov-2026</td>
+                <td style="border:1px solid #000;">10:00 AM - 01:00 PM</td>
+                <td style="border:1px solid #000;font-weight:bold;">SUB-102</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000;">19-Nov-2026</td>
+                <td style="border:1px solid #000;">10:00 AM - 01:00 PM</td>
+                <td style="border:1px solid #000;font-weight:bold;">SUB-103</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex justify-between mt-10" style="padding-top:2rem;">
+          <div class="text-center">
+            <p>_______________________</p>
+            <p style="font-size:0.8rem;margin-top:0.5rem;">Student Signature</p>
+          </div>
+          <div class="text-center">
+            <p>_______________________</p>
+            <p style="font-size:0.8rem;margin-top:0.5rem;font-weight:bold;">Controller of Exams</p>
+          </div>
+        </div>
+      </div>
+      <div style="background:#f8f9fa;padding:1.5rem;text-align:center;border-top:1px dashed #ccc;">
+        <button class="btn" style="background:var(--jgs-dark);color:white;border-radius:4px;"
+          onclick="window.print()"><i class="fas fa-print mr-2"></i> Print Official Document</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Edit Modal -->
+  <div id="student-edit-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width:420px;">
+      <button onclick="document.getElementById('student-edit-modal').classList.add('hidden')"
+        style="position:absolute;top:1.5rem;right:1.5rem;color:var(--text-muted);font-size:1.25rem;"><i
+          class="fas fa-times"></i></button>
+      <h2 class="mb-6">Profile Settings</h2>
+      <form onsubmit="app.saveProfile(event)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="edit-stu-name" class="form-control" required />
+        </div>
+        <div class="grid grid-2 gap-4">
+          <div class="form-group">
+            <label class="form-label">Accommodation</label>
+            <select id="edit-stu-hostel" class="form-control">
+              <option value="Day Scholar">Day Scholar</option>
+              <option value="Hosteler">Hosteler</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Commute</label>
+            <select id="edit-stu-transport" class="form-control">
+              <option value="Self">Self</option>
+              <option value="College Bus">College Bus</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group mb-6">
+          <label class="form-label">Security PIN (Password)</label>
+          <input type="text" id="edit-stu-pass" class="form-control" required />
+        </div>
+        <div class="flex gap-4">
+          <button type="button" class="btn btn-outline" style="flex:1;border-radius:12px;"
+            onclick="document.getElementById('student-edit-modal').classList.add('hidden')">Discard</button>
+          <button type="submit" class="btn btn-blue" style="flex:1.5;border-radius:12px;"><i
+              class="fas fa-save mr-2"></i> Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script>
+    const utils = {
+      toast: (msg, type = "success") => {
+        const c = document.getElementById("toast-container");
+        const t = document.createElement("div");
+        t.className = `toast ${type}`;
+        t.innerHTML = `<i class="fas fa-${type === "success" ? "check" : "exclamation"}-circle"></i> <span>${msg}</span>`;
+        c.appendChild(t);
+        setTimeout(() => { t.style.opacity = 0; t.style.transform = "translateY(100%)"; setTimeout(() => t.remove(), 300); }, 3000);
+      },
+      currency: (amt) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amt),
+    };
+
+    const app = {
+      currentUser: null,
+
+      timetables: {
+        CSE: [{ time: "09:00", subject: "Data Structures", room: "L-101" }, { time: "10:00", subject: "DBMS", room: "L-101" }, { time: "11:15", subject: "Maths III", room: "L-203" }, { time: "01:00", subject: "Lab", room: "Lab-1" }],
+        ECE: [{ time: "09:00", subject: "Signals", room: "E-402" }, { time: "10:00", subject: "Digital Elec", room: "E-402" }, { time: "11:15", subject: "Circuits", room: "L-105" }, { time: "01:00", subject: "Lab", room: "Lab-4" }],
+        "AI & ML": [{ time: "09:00", subject: "Python", room: "L-301" }, { time: "10:00", subject: "ML Basics", room: "L-301" }, { time: "11:15", subject: "Stats", room: "L-302" }, { time: "01:00", subject: "Lab", room: "Lab-5" }],
+        Mechanical: [{ time: "09:00", subject: "Thermo", room: "M-201" }, { time: "10:00", subject: "Mechanics", room: "M-201" }, { time: "11:15", subject: "Fluids", room: "M-202" }, { time: "01:00", subject: "Workshop", room: "W-1" }],
+        Civil: [{ time: "09:00", subject: "Structures", room: "C-101" }, { time: "10:00", subject: "Surveying", room: "C-101" }, { time: "11:15", subject: "Solid Mech", room: "C-102" }, { time: "01:00", subject: "Lab", room: "Lab-6" }],
+        MBA: [{ time: "09:30", subject: "Management", room: "B-101" }, { time: "11:15", subject: "Accounting", room: "B-101" }, { time: "01:45", subject: "Economics", room: "B-102" }, { time: "03:00", subject: "HR", room: "B-103" }],
+      },
+
+      getSubjectsForSem: (branch, sem) => {
+        const subjectsMap = {
+          CSE: ["Programming in C", "Data Structures", "Java OOP", "DBMS", "Operating Systems", "Computer Networks", "AI & ML", "Cloud Computing"],
+          ECE: ["Circuit Theory", "Electronic Devices", "Digital Logic", "Signals & Systems", "Microprocessors", "VLSI Design", "Embedded Systems", "IoT"],
+          "AI & ML": ["Python Basics", "Data Structures", "Statistics for ML", "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Reinforcement Learning"],
+          Mechanical: ["Engineering Graphics", "Engineering Mechanics", "Thermodynamics", "Fluid Mechanics", "Kinematics", "Heat Transfer", "CAD/CAM", "Automobile Engg"],
+          Civil: ["Engineering Mechanics", "Surveying", "Solid Mechanics", "Fluid Mechanics", "Structural Analysis", "Geotechnical Engg", "Transportation Engg", "Construction Mgmt"],
+          MBA: ["Principles of Management", "Business Communication", "Managerial Economics", "Financial Accounting", "Marketing Management", "HR Management", "Business Analytics", "Strategic Management"],
+        };
+        const b = subjectsMap[branch] || subjectsMap["CSE"];
+        return [
+          { name: b[(sem - 1) % b.length], credits: 3 },
+          { name: b[sem % b.length], credits: 3 },
+          { name: branch === "MBA" ? `Case Study ${sem}` : `Applied Mathematics ${sem}`, credits: 3 },
+          { name: branch === "MBA" ? `Seminar ${sem}` : `Lab ${sem}`, credits: 1.5 },
+        ];
+      },
+
+      init: () => {
+        /* ── Version bump forces fresh 20-student seed ── */
+        const VER = "jgs_index_v10_20students";
+        if (localStorage.getItem("jgs_erp_version_index") !== VER) {
+          localStorage.removeItem("studentsData");
+          sessionStorage.removeItem("jgs_student_session");
+          localStorage.setItem("jgs_erp_version_index", VER);
+        }
+
+        let students = JSON.parse(localStorage.getItem("studentsData")) || [];
+
+        if (students.length === 0) {
+
+          /* ── Exactly 20 real students ── */
+          const roster = [
+            { name: "Siddu Nituri", branch: "CSE", semester: 3, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Giridhar Reddy", branch: "CSE", semester: 3, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Bharath Simha Reddy", branch: "AI & ML", semester: 3, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Jayasimha Reddy", branch: "ECE", semester: 3, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Sreekar Reddy", branch: "CSE", semester: 5, totalFees: 120000, admissionType: "Management" },
+            { name: "Sandeep Desoju", branch: "Mechanical", semester: 5, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Sagar Yerra", branch: "Civil", semester: 5, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Vivek Satram", branch: "AI & ML", semester: 5, totalFees: 120000, admissionType: "Management" },
+            { name: "Sujith Reddy", branch: "CSE", semester: 1, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Abhishek Daram", branch: "ECE", semester: 1, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Ajay Kumar", branch: "MBA", semester: 1, totalFees: 120000, admissionType: "Management" },
+            { name: "Harsha Raju", branch: "CSE", semester: 7, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Venkata Gowtham", branch: "Mechanical", semester: 7, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Akhila Kavali", branch: "AI & ML", semester: 7, totalFees: 120000, admissionType: "Management" },
+            { name: "Konda Bhavya", branch: "Civil", semester: 7, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Hepsibha", branch: "ECE", semester: 3, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Balaji Narayan", branch: "CSE", semester: 5, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Kavitha", branch: "MBA", semester: 5, totalFees: 120000, admissionType: "Management" },
+            { name: "Charan Singh", branch: "Mechanical", semester: 3, totalFees: 85000, admissionType: "EAMCET" },
+            { name: "Amar Gupta", branch: "ECE", semester: 1, totalFees: 85000, admissionType: "EAMCET" },
+          ];
+
+          const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+          students = roster.map((r, i) => {
+            /* Build past results for every semester up to current */
+            const pastResults = [];
+            let cgpaSum = 0;
+
+            for (let s = 1; s <= r.semester; s++) {
+              let semGp = 0, semCr = 0;
+              const subjects = app.getSubjectsForSem(r.branch, s).map(sub => {
+                const mid1 = rnd(10, 20), mid2 = rnd(10, 20);
+                const internal = mid1 + mid2;
+                const external = rnd(20, 60);
+                const total = internal + external;
+                let grade = "F", gp = 0;
+                if (total >= 90) { grade = "O"; gp = 10; }
+                else if (total >= 80) { grade = "A+"; gp = 9; }
+                else if (total >= 70) { grade = "A"; gp = 8; }
+                else if (total >= 60) { grade = "B+"; gp = 7; }
+                else if (total >= 50) { grade = "B"; gp = 6; }
+                else if (total >= 40) { grade = "C"; gp = 5; }
+                semGp += gp * sub.credits;
+                semCr += sub.credits;
+                return { ...sub, mid1, mid2, internal, external, total, grade };
+              });
+              const sgpa = (semGp / semCr).toFixed(2);
+              cgpaSum += parseFloat(sgpa);
+              pastResults.push({ semester: s, sgpa, subjects });
+            }
+
+            /* Attendance for May 2026 */
+            const attendanceRecords = Array.from({ length: 31 }, (_, idx) => {
+              const d = new Date(2026, 4, idx + 1);
+              if (d.getDay() === 0 || d.getDay() === 6) return "H";
+              return Math.random() > 0.15 ? "P" : "A";
+            });
+            const present = attendanceRecords.filter(x => x === "P").length;
+            const working = attendanceRecords.filter(x => x === "P" || x === "A").length;
+            const attendance = working > 0 ? Math.round(present / working * 100) : 0;
+            const paidFees = rnd(0, r.totalFees);
+
+            return {
+              id: `JGS2026${String(i + 1).padStart(3, "0")}`,
+              name: r.name,
+              branch: r.branch,
+              semester: r.semester,
+              totalFees: r.totalFees,
+              paidFees,
+              admissionType: r.admissionType,
+              cgpa: (cgpaSum / r.semester).toFixed(2),
+              attendanceRecords,
+              attendance,
+              course: r.branch === "MBA" ? "MBA" : "B.Tech",
+              hostel: Math.random() > 0.5 ? "Hosteler" : "Day Scholar",
+              transport: Math.random() > 0.5 ? "College Bus" : "Self",
+              password: "password123",
+              pastResults,
+              photo: null,
+            };
+          });
+
+          localStorage.setItem("studentsData", JSON.stringify(students));
+        }
+
+        const session = sessionStorage.getItem("jgs_student_session");
+        if (session) { app.currentUser = JSON.parse(session); app.showPortal(); }
+      },
+
+      showLogin: () => document.getElementById("student-login-modal").classList.remove("hidden"),
+      hideLogin: () => document.getElementById("student-login-modal").classList.add("hidden"),
+
+      handleLogin: (e) => {
+        e.preventDefault();
+        const id = document.getElementById("login-id").value.trim();
+        const pass = document.getElementById("login-pass").value.trim();
+        const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+        const user = students.find(s => s.id === id && s.password === pass);
+        if (user) {
+          sessionStorage.setItem("jgs_student_session", JSON.stringify(user));
+          app.currentUser = user;
+          app.hideLogin();
+          app.showPortal();
+          utils.toast(`Welcome back, ${user.name}!`);
+          window.scrollTo(0, 0);
+        } else {
+          utils.toast("Invalid College ID or Password.", "error");
+        }
+      },
+
+      logout: () => { sessionStorage.removeItem("jgs_student_session"); app.currentUser = null; window.location.reload(); },
+
+      showPortal: () => {
+        const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+        app.currentUser = students.find(s => s.id === app.currentUser.id) || app.currentUser;
+
+        document.getElementById("public-website").classList.add("hidden");
+        document.getElementById("student-portal").classList.remove("hidden");
+
+        const u = app.currentUser;
+        const imgEl = document.getElementById("portal-student-photo");
+        const placeholder = document.getElementById("portal-placeholder-icon");
+        if (u.photo) { imgEl.src = u.photo; imgEl.classList.remove("hidden"); placeholder.classList.add("hidden"); }
+        else { imgEl.classList.add("hidden"); placeholder.classList.remove("hidden"); }
+
+        document.getElementById("portal-user-name").innerText = u.name.split(" ")[0];
+        document.getElementById("portal-full-name").innerText = u.name;
+        document.getElementById("portal-id").innerText = u.id;
+        document.getElementById("portal-course").innerText = u.course;
+        document.getElementById("portal-branch").innerText = u.branch;
+        document.getElementById("portal-sem").innerText = u.semester;
+        document.getElementById("portal-adm").innerText = u.admissionType;
+        document.getElementById("portal-hostel").innerText = u.hostel;
+        document.getElementById("portal-transport").innerText = u.transport;
+        document.getElementById("portal-cgpa").innerText = u.cgpa;
+        document.getElementById("portal-fee-due").innerText = "₹" + utils.currency(u.totalFees - u.paidFees).replace("₹", "");
+        document.getElementById("portal-fee-paid").innerText = "Total Paid: ₹" + utils.currency(u.paidFees).replace("₹", "");
+
+        const feeDue = u.totalFees - u.paidFees;
+        document.getElementById("fixed-pay-btn").style.display = feeDue <= 0 ? "none" : "block";
+
+        const semSelect = document.getElementById("portal-sem-select");
+        if (u.pastResults && u.pastResults.length > 0) {
+          semSelect.innerHTML = u.pastResults.map(r => `<option value="${r.semester}">Semester ${r.semester}</option>`).join("");
+          semSelect.value = u.pastResults[u.pastResults.length - 1].semester;
+        } else {
+          semSelect.innerHTML = '<option value="">No Results</option>';
+        }
+
+        const totalSems = u.course === "MBA" ? 4 : 8;
+        const progress = Math.min(100, Math.round((u.semester / totalSems) * 100));
+        document.getElementById("portal-degree-progress-text").innerText = `${progress}%`;
+        document.getElementById("portal-degree-progress-bar").style.width = `${progress}%`;
+        document.getElementById("portal-degree-sem-text").innerText = `Semester ${u.semester} of ${totalSems}`;
+
+        app.renderTimetable(u.branch);
+        app.renderSemesterResult();
+        app.renderCalendar();
+      },
+
+      renderCalendar: () => {
+        const u = app.currentUser;
+        document.getElementById("portal-attendance").innerText = (u.attendance || 0) + "%";
+
+        if (!u.attendanceRecords || u.attendanceRecords.length === 0) {
+          u.attendanceRecords = Array.from({ length: 31 }, (_, i) => {
+            const d = new Date(2026, 4, i + 1);
+            if (d.getDay() === 0 || d.getDay() === 6) return "H";
+            return Math.random() > 0.15 ? "P" : "A";
+          });
+          const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+          const idx = students.findIndex(s => s.id === u.id);
+          if (idx !== -1) { students[idx].attendanceRecords = u.attendanceRecords; localStorage.setItem("studentsData", JSON.stringify(students)); }
+        }
+
+        const body = document.getElementById("calendar-body");
+        /* May 2026 starts on Friday → 5 empty slots (Sun=0…Fri=5) */
+        let html = "";
+        for (let i = 0; i < 5; i++) html += `<div class="calendar-day empty-day"></div>`;
+        for (let d = 1; d <= 31; d++) {
+          const status = u.attendanceRecords[d - 1] || "H";
+          const cls = status === "P" ? "status-p" : status === "A" ? "status-a" : "status-h";
+          html += `<div class="calendar-day"><div class="day-num">${d}</div><div class="status-dot ${cls}"></div></div>`;
+        }
+        body.innerHTML = html;
+      },
+
+      handlePhotoUpload: (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (file.size > 500000) { utils.toast("Image too large (Max 0.5MB).", "error"); return; }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+          const idx = students.findIndex(s => s.id === app.currentUser.id);
+          if (idx !== -1) {
+            students[idx].photo = e.target.result;
+            localStorage.setItem("studentsData", JSON.stringify(students));
+            app.currentUser = students[idx];
+            app.showPortal();
+            utils.toast("Photo updated!");
+          }
+        };
+        reader.readAsDataURL(file);
+      },
+
+      renderTimetable: (branch) => {
+        const tbody = document.getElementById("timetable-tbody");
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        let today = days[new Date().getDay()];
+        if (today === "Sunday") today = "Monday";
+        document.getElementById("current-day-badge").innerText = today;
+        const list = app.timetables[branch] || app.timetables["CSE"];
+        tbody.innerHTML = list.map(item => `
+          <tr>
+            <td class="text-muted"><i class="far fa-clock text-jgs-gold mr-1"></i> ${item.time}</td>
+            <td class="fw-bold">${item.subject}</td>
+            <td><span class="badge" style="background:rgba(10,17,40,0.05);border:none;">${item.room}</span></td>
+          </tr>`).join("");
+      },
+
+      renderSemesterResult: () => {
+        const sem = document.getElementById("portal-sem-select").value;
+        if (!app.currentUser.pastResults) return;
+        const result = app.currentUser.pastResults.find(r => r.semester == sem);
+        if (!result) return;
+        document.getElementById("portal-sgpa").innerText = result.sgpa;
+        document.getElementById("portal-marks-tbody").innerHTML = result.subjects.map(sub => `
+          <tr>
+            <td class="fw-bold" style="color:var(--jgs-blue);">${sub.name}</td>
+            <td class="text-center">${sub.mid1 || 0}</td>
+            <td class="text-center">${sub.mid2 || 0}</td>
+            <td class="text-center text-muted fw-bold">${sub.internal}</td>
+            <td class="text-center">${sub.external}</td>
+            <td class="text-center fw-bold">${sub.total}</td>
+            <td class="text-center fw-bold ${sub.grade === "F" ? "text-danger" : "text-success"}">${sub.grade}</td>
+            <td class="text-center">${sub.credits}</td>
+          </tr>`).join("");
+      },
+
+      generateIDCard: () => {
+        const u = app.currentUser;
+        document.getElementById("id-name").innerText = u.name;
+        document.getElementById("id-roll").innerText = u.id;
+        document.getElementById("id-barcode-text").innerText = u.id;
+
+        const parts = u.name.split(" ");
+        const fatherName = parts.length > 1 ? parts[parts.length - 1].toUpperCase() + " KUMAR" : "SURESH KUMAR";
+        document.getElementById("id-father").innerText = fatherName;
+        document.getElementById("id-course").innerText = u.course || "B.TECH";
+
+        const branchMap = { CSE: "COMPUTER SCIENCE & ENGG.", ECE: "ELECTRONICS & COMM. ENGG.", "AI & ML": "ARTIFICIAL INTELLIGENCE", Mechanical: "MECHANICAL ENGG.", Civil: "CIVIL ENGINEERING", MBA: "BUSINESS ADMINISTRATION" };
+        document.getElementById("id-branch").innerText = branchMap[u.branch] || u.branch.toUpperCase();
+
+        const sem = parseInt(u.semester) || 1;
+        const yearNum = Math.ceil(sem / 2);
+        const romanY = ["I", "II", "III", "IV"];
+        const romanS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+        document.getElementById("id-year-sem").innerText = `${romanY[yearNum - 1] || "I"} YEAR / ${romanS[sem - 1] || "I"} SEM`;
+
+        const phoneText = "9" + u.id.replace(/\D/g, "").padEnd(9, "0");
+        document.getElementById("id-phone").innerText = phoneText;
+        document.getElementById("id-photo").src = u.photo || `https://placehold.co/140x170/e2e8f0/64748b?text=${u.name.charAt(0)}`;
+
+        const qrData = `JGS INSTITUTES\nStudent ID: ${u.id}\nName: ${u.name}\nCourse: ${u.course}\nBranch: ${u.branch}\nValid: 31-05-2027`;
+        document.getElementById("id-qr-code").src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(qrData)}`;
+        document.getElementById("id-card-modal").classList.remove("hidden");
+      },
+
+      printIDCard: () => {
+        const printContents = document.getElementById("print-id-card").outerHTML;
+        document.body.innerHTML = `<div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#f4f7f9;">${printContents}</div>`;
+        window.print();
+        window.location.reload();
+      },
+
+      generateHallTicket: () => {
+        const u = app.currentUser;
+        if (u.totalFees - u.paidFees > 0) { utils.toast("Please clear pending dues to generate Hall Ticket.", "error"); return; }
+        document.getElementById("ht-name").innerText = u.name;
+        document.getElementById("ht-roll").innerText = u.id;
+        document.getElementById("ht-branch").innerText = `${u.course} - ${u.branch}`;
+        document.getElementById("ht-sem").innerText = `Semester ${u.semester}`;
+        document.getElementById("ht-photo").src = u.photo || `https://placehold.co/120x140/0a1128/ffffff?text=${u.name.charAt(0)}`;
+        document.getElementById("hall-ticket-modal").classList.remove("hidden");
+      },
+
+      openPaymentModal: () => {
+        const u = app.currentUser;
+        const feeDue = u.totalFees - u.paidFees;
+        if (feeDue <= 0) return;
+        document.getElementById("payment-due-display").innerText = "₹" + utils.currency(feeDue).replace("₹", "");
+        document.getElementById("payment-amount").value = feeDue;
+        document.getElementById("payment-amount").max = feeDue;
+        document.getElementById("payment-modal").classList.remove("hidden");
+      },
+
+      processPayment: () => {
+        const amount = parseInt(document.getElementById("payment-amount").value);
+        const u = app.currentUser;
+        const feeDue = u.totalFees - u.paidFees;
+        if (isNaN(amount) || amount <= 0) { utils.toast("Please enter a valid amount.", "error"); return; }
+        if (amount > feeDue) { utils.toast("Cannot pay more than the due amount.", "error"); return; }
+        u.paidFees += amount;
+        const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+        const idx = students.findIndex(s => s.id === u.id);
+        if (idx !== -1) { students[idx].paidFees = u.paidFees; localStorage.setItem("studentsData", JSON.stringify(students)); }
+        sessionStorage.setItem("jgs_student_session", JSON.stringify(u));
+        document.getElementById("payment-modal").classList.add("hidden");
+        app.showPortal();
+        utils.toast(`Payment of ₹${amount.toLocaleString("en-IN")} successful!`);
+      },
+
+      openExamActionModal: (type) => {
+        const sem = document.getElementById("portal-sem-select").value;
+        if (!sem) { utils.toast("Please select a semester first", "error"); return; }
+        const result = app.currentUser.pastResults.find(r => r.semester == sem);
+        if (!result) return;
+        const isReval = type === "revaluation";
+        if (!isReval && !result.subjects.some(s => s.grade === "F")) { utils.toast("No failed subjects. Re-appear not applicable.", "error"); return; }
+
+        document.getElementById("exam-action-title").innerText = isReval ? "Apply for Revaluation" : "Apply for Re-appear";
+        document.getElementById("exam-action-desc").innerText = isReval ? "Processing Fee: ₹2,160 per subject" : "Examination Fee: ₹5,000 per subject";
+        document.getElementById("exam-action-type").value = type;
+
+        let html = "";
+        result.subjects.forEach(sub => {
+          if (!isReval && sub.grade !== "F") return;
+          html += `
+            <label class="flex items-center gap-3 mb-2 p-3" style="cursor:pointer;background:var(--bg-white);border-radius:var(--radius-md);border:1px solid var(--border-color);">
+              <input type="checkbox" value="${sub.name}" class="exam-action-cb" onchange="app.calcExamActionFee()" style="accent-color:var(--jgs-blue);transform:scale(1.2);">
+              <span style="flex:1;font-weight:600;">${sub.name}</span>
+              <span class="badge ${sub.grade === "F" ? "badge-danger" : "badge-success"}">${sub.grade}</span>
+            </label>`;
+        });
+        document.getElementById("exam-action-subjects").innerHTML = html;
+        app.calcExamActionFee();
+        document.getElementById("exam-action-modal").classList.remove("hidden");
+      },
+
+      calcExamActionFee: () => {
+        const type = document.getElementById("exam-action-type").value;
+        const rate = type === "revaluation" ? 2160 : 5000;
+        const count = document.querySelectorAll(".exam-action-cb:checked").length;
+        document.getElementById("exam-action-total").innerText = "₹" + utils.currency(count * rate).replace("₹", "");
+      },
+
+      confirmExamAction: (e) => {
+        e.preventDefault();
+        const type = document.getElementById("exam-action-type").value;
+        const rate = type === "revaluation" ? 2160 : 5000;
+        const checked = document.querySelectorAll(".exam-action-cb:checked");
+        if (checked.length === 0) { utils.toast("Please select at least one subject", "error"); return; }
+        const total = checked.length * rate;
+        app.currentUser.totalFees += total;
+        const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+        const idx = students.findIndex(s => s.id === app.currentUser.id);
+        if (idx !== -1) { students[idx].totalFees = app.currentUser.totalFees; localStorage.setItem("studentsData", JSON.stringify(students)); }
+        sessionStorage.setItem("jgs_student_session", JSON.stringify(app.currentUser));
+        document.getElementById("exam-action-modal").classList.add("hidden");
+        app.showPortal();
+        utils.toast(`${type === "revaluation" ? "Revaluation" : "Re-appear"} confirmed for ${checked.length} subject(s). ₹${total.toLocaleString("en-IN")} added to dues.`);
+      },
+
+      openEditProfile: () => {
+        const u = app.currentUser;
+        document.getElementById("edit-stu-name").value = u.name;
+        document.getElementById("edit-stu-hostel").value = u.hostel || "Day Scholar";
+        document.getElementById("edit-stu-transport").value = u.transport || "Self";
+        document.getElementById("edit-stu-pass").value = u.password;
+        document.getElementById("student-edit-modal").classList.remove("hidden");
+      },
+
+      saveProfile: (e) => {
+        e.preventDefault();
+        const u = app.currentUser;
+        u.name = document.getElementById("edit-stu-name").value;
+        u.hostel = document.getElementById("edit-stu-hostel").value;
+        u.transport = document.getElementById("edit-stu-transport").value;
+        u.password = document.getElementById("edit-stu-pass").value;
+        const students = JSON.parse(localStorage.getItem("studentsData")) || [];
+        const idx = students.findIndex(s => s.id === u.id);
+        if (idx !== -1) { students[idx] = u; localStorage.setItem("studentsData", JSON.stringify(students)); }
+        sessionStorage.setItem("jgs_student_session", JSON.stringify(u));
+        document.getElementById("student-edit-modal").classList.add("hidden");
+        app.showPortal();
+        utils.toast("Profile updated successfully!");
+      },
+    };
+
+    window.onload = app.init;
+  </script>
+</body>
+
+</html>

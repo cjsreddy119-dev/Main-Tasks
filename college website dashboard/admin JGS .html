@@ -1,0 +1,2491 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Portal | Premium JGS Workspace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --jgs-blue: #0a1128;
+        --jgs-blue-hover: #121f42;
+        --jgs-light-blue: #f0f4f8;
+        --jgs-gold: #cda434;
+        --jgs-gold-hover: #b58d24;
+        --jgs-dark: #050814;
+        --text-main: #1f2937;
+        --text-muted: #64748b;
+        --bg-body: #f4f7f9;
+        --bg-white: #ffffff;
+        --border-color: #e2e8f0;
+        --success: #059669;
+        --danger: #e11d48;
+        --warning: #d97706;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+        --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+        --shadow-gold: 0 10px 25px -5px rgba(205, 164, 52, 0.4);
+        --radius-md: 12px;
+        --radius-lg: 24px;
+        --glass-bg: rgba(255, 255, 255, 0.85);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.5;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+      }
+
+      button {
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-family: inherit;
+        color: inherit;
+        transition: all 0.3s ease;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        color: var(--jgs-dark);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+
+      .text-muted {
+        color: var(--text-muted);
+      }
+
+      .text-success {
+        color: var(--success);
+      }
+
+      .text-danger {
+        color: var(--danger);
+      }
+
+      .text-jgs-blue {
+        color: var(--jgs-blue);
+      }
+
+      .fw-bold {
+        font-weight: 700;
+      }
+
+      .flex {
+        display: flex;
+      }
+
+      .flex-col {
+        flex-direction: column;
+      }
+
+      .flex-wrap {
+        flex-wrap: wrap;
+      }
+
+      .items-center {
+        align-items: center;
+      }
+
+      .justify-between {
+        justify-content: space-between;
+      }
+
+      .justify-center {
+        justify-content: center;
+      }
+
+      .gap-2 {
+        gap: 0.5rem;
+      }
+
+      .gap-4 {
+        gap: 1rem;
+      }
+
+      .gap-6 {
+        gap: 1.5rem;
+      }
+
+      .mb-2 {
+        margin-bottom: 0.5rem;
+      }
+
+      .mb-4 {
+        margin-bottom: 1rem;
+      }
+
+      .mb-6 {
+        margin-bottom: 1.5rem;
+      }
+
+      .grid {
+        display: grid;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.85rem 1.75rem;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+        letter-spacing: 0.02em;
+      }
+
+      .btn-blue {
+        background-color: var(--jgs-blue);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(10, 17, 40, 0.2);
+      }
+
+      .btn-blue:hover {
+        background-color: var(--jgs-blue-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(10, 17, 40, 0.3);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border-color: var(--border-color);
+        color: var(--text-main);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--bg-white);
+        border-color: var(--jgs-blue);
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-1px);
+      }
+
+      .btn-danger-outline {
+        background-color: transparent;
+        border: 1px solid rgba(225, 29, 72, 0.3);
+        color: var(--danger);
+        background: rgba(225, 29, 72, 0.05);
+      }
+
+      .btn-danger-outline:hover {
+        background: rgba(225, 29, 72, 0.12);
+        border-color: var(--danger);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+      }
+
+      .btn-sm {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      .card {
+        background: var(--bg-white);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-2px);
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--text-main);
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 0.85rem 1.2rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        font-family: inherit;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus {
+        background-color: var(--bg-white);
+        border-color: var(--jgs-gold);
+        box-shadow: 0 0 0 4px rgba(205, 164, 52, 0.1);
+      }
+
+      .badge {
+        padding: 0.35rem 0.85rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: var(--bg-body);
+        color: var(--text-main);
+        display: inline-block;
+        letter-spacing: 0.02em;
+        border: 1px solid var(--border-color);
+      }
+
+      .badge-success {
+        background: rgba(5, 150, 105, 0.1);
+        color: var(--success);
+        border-color: transparent;
+      }
+
+      .badge-danger {
+        background: rgba(225, 29, 72, 0.1);
+        color: var(--danger);
+        border-color: transparent;
+      }
+
+      .badge-warning {
+        background: rgba(217, 119, 6, 0.1);
+        color: var(--warning);
+        border-color: transparent;
+      }
+
+      .table-container {
+        overflow-x: auto;
+        border-radius: var(--radius-md);
+        background: var(--bg-white);
+        border: 1px solid var(--border-color);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th,
+      td {
+        padding: 1.25rem 1rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      th {
+        background-color: #f8fafc;
+        font-weight: 700;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background-color: #f8fafc;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: linear-gradient(
+          180deg,
+          var(--jgs-dark) 0%,
+          var(--jgs-blue) 100%
+        );
+        color: white;
+        height: 100vh;
+        position: fixed;
+        left: 0;
+        top: 0;
+        padding: 2rem 1.5rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .main-content {
+        margin-left: 280px;
+        padding: 2rem 3rem;
+        min-height: 100vh;
+        background: var(--bg-body);
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 1.25rem;
+        color: #94a3b8;
+        border-radius: var(--radius-md);
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        border: 1px solid transparent;
+      }
+
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        transform: translateX(5px);
+      }
+
+      .nav-item.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--jgs-gold);
+        border-color: rgba(205, 164, 52, 0.3);
+        font-weight: 700;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px);
+        padding: 1.25rem 2.5rem;
+        margin-bottom: 2.5rem;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        position: sticky;
+        top: 1.5rem;
+        z-index: 40;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 17, 40, 0.7);
+        backdrop-filter: blur(8px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+
+      .modal-content {
+        background: var(--bg-white);
+        width: 100%;
+        max-width: 550px;
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        position: relative;
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      /* Delete Confirm Modal */
+      .delete-modal-content {
+        background: var(--bg-white);
+        width: 100%;
+        max-width: 420px;
+        border-radius: var(--radius-lg);
+        padding: 2.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        position: relative;
+        text-align: center;
+        border-top: 5px solid var(--danger);
+      }
+
+      .delete-icon-circle {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: rgba(225, 29, 72, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 1.75rem;
+        color: var(--danger);
+      }
+
+      #toast-container {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .toast {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        color: white;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        box-shadow: var(--shadow-lg);
+        animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        background-color: var(--jgs-dark);
+      }
+
+      .toast.success {
+        background-color: var(--success);
+      }
+
+      .toast.error {
+        background-color: var(--danger);
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(100%);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .pie-chart-container {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--jgs-blue) 0% 35%,
+          var(--success) 35% 60%,
+          var(--warning) 60% 85%,
+          var(--danger) 85% 100%
+        );
+        position: relative;
+        margin: 0 auto;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .pie-chart-container::after {
+        content: "";
+        position: absolute;
+        inset: 25px;
+        background: var(--bg-white);
+        border-radius: 50%;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          135deg,
+          var(--jgs-dark) 0%,
+          var(--jgs-blue) 100%
+        );
+        padding: 1rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at center,
+          rgba(205, 164, 52, 0.1) 0%,
+          transparent 70%
+        );
+      }
+
+      .login-card {
+        background: var(--bg-white);
+        width: 100%;
+        max-width: 480px;
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        position: relative;
+        z-index: 2;
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 1rem;
+        text-align: center;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--text-muted);
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.85rem;
+      }
+
+      .tab-btn.active {
+        border-bottom-color: var(--jgs-gold);
+        color: var(--jgs-blue);
+        background: linear-gradient(
+          to top,
+          rgba(205, 164, 52, 0.05) 0%,
+          transparent 100%
+        );
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Login -->
+    <div id="staff-login-view" class="login-container">
+      <div class="login-card">
+        <div class="text-center mb-8">
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              background: var(--jgs-blue);
+              color: white;
+              border-radius: 16px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 2rem;
+              margin: 0 auto 1.5rem;
+            "
+          >
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h2 style="font-size: 2rem">Staff Portal</h2>
+          <p class="text-muted" style="font-size: 0.9rem">
+            Secure Authentication Gateway
+          </p>
+        </div>
+        <div
+          class="flex mb-8"
+          style="border-bottom: 1px solid var(--border-color)"
+        >
+          <div
+            class="tab-btn active"
+            id="tab-admin"
+            onclick="ui.switchLoginTab('admin')"
+          >
+            Admin
+          </div>
+          <div
+            class="tab-btn"
+            id="tab-teacher"
+            onclick="ui.switchLoginTab('teacher')"
+          >
+            Faculty
+          </div>
+        </div>
+        <form onsubmit="auth.handleLogin(event)">
+          <div class="form-group">
+            <label class="form-label" id="login-id-label">Admin ID</label>
+            <input
+              type="text"
+              id="staff-login-id"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="form-group mb-6">
+            <label class="form-label">Secure Password</label>
+            <input
+              type="password"
+              id="staff-login-pass"
+              class="form-control"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            class="btn btn-blue"
+            style="width: 100%; margin-bottom: 1rem; padding: 1rem"
+          >
+            Authenticate
+            <i class="fas fa-shield-alt" style="margin-left: 0.5rem"></i>
+          </button>
+          <button
+            type="button"
+            class="btn btn-outline"
+            style="width: 100%"
+            onclick="window.open('index.html', '_blank')"
+          >
+            Go to Main Website
+          </button>
+        </form>
+        <!-- <div
+        style="margin-top:2rem;padding:1rem;background:var(--bg-body);border-radius:var(--radius-md);font-size:0.8rem;color:var(--text-muted);text-align:center;border:1px dashed var(--border-color);">
+        <strong>Diagnostic Credentials:</strong><br />
+        Admin: <strong>admin</strong> / admin123<br />
+        Faculty: <strong>EMP202601</strong> / teacher123
+      </div> -->
+      </div>
+    </div>
+
+    <!-- App -->
+    <div id="app-view" class="hidden">
+      <aside class="sidebar">
+        <div
+          class="fw-bold flex items-center gap-3 pb-6"
+          style="
+            font-size: 1.35rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+          "
+        >
+          <div
+            style="
+              width: 45px;
+              height: 45px;
+              background: rgba(255, 255, 255, 0.1);
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1.25rem;
+            "
+          >
+            <i class="fas fa-university" style="color: var(--jgs-gold)"></i>
+          </div>
+          JGS Workspace
+        </div>
+        <div id="admin-menu" class="hidden">
+          <div class="nav-item active" onclick="ui.navigate('admin-dashboard')">
+            <div style="width: 20px"><i class="fas fa-chart-pie"></i></div>
+            Global Overview
+          </div>
+          <div class="nav-item" onclick="ui.navigate('admin-students')">
+            <div style="width: 20px"><i class="fas fa-users-cog"></i></div>
+            Student Directory
+          </div>
+          <div class="nav-item" onclick="ui.navigate('admin-teachers')">
+            <div style="width: 20px">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            Faculty Roster
+          </div>
+          <div class="nav-item" onclick="ui.navigate('admin-fees')">
+            <div style="width: 20px">
+              <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            Finance & Dues
+          </div>
+        </div>
+        <div id="teacher-menu" class="hidden">
+          <div
+            class="nav-item active"
+            onclick="ui.navigate('teacher-dashboard')"
+          >
+            <div style="width: 20px"><i class="fas fa-chalkboard"></i></div>
+            Faculty Overview
+          </div>
+          <div class="nav-item" onclick="ui.navigate('teacher-marks')">
+            <div style="width: 20px"><i class="fas fa-marker"></i></div>
+            Manage Grades
+          </div>
+          <div class="nav-item" onclick="ui.navigate('teacher-attendance')">
+            <div style="width: 20px"><i class="fas fa-calendar-check"></i></div>
+            Manage Attendance
+          </div>
+        </div>
+        <div
+          style="
+            position: absolute;
+            bottom: 2rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            color: #64748b;
+            text-align: center;
+          "
+        >
+          JGS ERP v7.0 Premium
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="topbar">
+          <div>
+            <h2 style="margin: 0; font-size: 1.75rem" id="page-title">
+              Dashboard
+            </h2>
+            <p
+              class="text-muted"
+              style="margin: 0; font-size: 0.95rem; font-weight: 500"
+              id="page-subtitle"
+            >
+              Overview
+            </p>
+          </div>
+          <div class="flex items-center gap-6">
+            <div
+              class="flex items-center gap-3"
+              style="
+                border-right: 1px solid var(--border-color);
+                padding-right: 1.5rem;
+              "
+            >
+              <div
+                style="
+                  width: 40px;
+                  height: 40px;
+                  background: var(--bg-body);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: var(--jgs-blue);
+                "
+              >
+                <i class="fas fa-user-shield"></i>
+              </div>
+              <div style="text-align: right">
+                <div class="fw-bold" id="user-display-name">User Name</div>
+                <div
+                  style="
+                    font-size: 0.7rem;
+                    letter-spacing: 0.05em;
+                    color: var(--jgs-gold);
+                    font-weight: 700;
+                    text-transform: uppercase;
+                  "
+                  id="user-role-badge"
+                >
+                  Role
+                </div>
+              </div>
+            </div>
+            <button
+              class="btn btn-outline btn-sm"
+              style="border-radius: 10px"
+              onclick="ui.openEditProfile()"
+            >
+              <i class="fas fa-cog"></i>
+            </button>
+            <button
+              class="btn btn-outline btn-sm"
+              style="
+                border-radius: 10px;
+                color: var(--danger);
+                border-color: rgba(225, 29, 72, 0.2);
+                background: rgba(225, 29, 72, 0.05);
+              "
+              onclick="auth.logout()"
+            >
+              <i class="fas fa-power-off"></i>
+            </button>
+          </div>
+        </div>
+        <div id="content-area"></div>
+      </main>
+    </div>
+
+    <!-- Student Modal -->
+    <div id="student-modal" class="modal-overlay hidden">
+      <div class="modal-content">
+        <button
+          onclick="ui.closeModal('student-modal')"
+          style="
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+          "
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <h2 id="student-modal-title" class="mb-6">Add Student</h2>
+        <form onsubmit="adminPanel.saveStudent(event)">
+          <input type="hidden" id="stu-edit-id" />
+          <div class="form-group">
+            <label class="form-label">Student Full Name</label>
+            <input
+              type="text"
+              id="stu-name"
+              class="form-control"
+              required
+              placeholder="e.g. Siddu Nituri"
+            />
+          </div>
+          <div class="grid grid-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Branch</label>
+              <select id="stu-branch" class="form-control" required>
+                <option value="CSE">CSE</option>
+                <option value="ECE">ECE</option>
+                <option value="AI & ML">AI & ML</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="MBA">MBA</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Semester</label>
+              <input
+                type="number"
+                id="stu-sem"
+                class="form-control"
+                min="1"
+                max="8"
+                required
+              />
+            </div>
+          </div>
+          <div class="grid grid-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">Total Fees (₹)</label>
+              <input
+                type="number"
+                id="stu-fees"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Paid Fees (₹)</label>
+              <input
+                type="number"
+                id="stu-paid"
+                class="form-control"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-group mb-6">
+            <label class="form-label">Admission Type</label>
+            <select id="stu-adm" class="form-control">
+              <option value="EAMCET">EAMCET Quota</option>
+              <option value="Management">Management Quota</option>
+            </select>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-blue"
+            style="width: 100%; padding: 1rem"
+          >
+            <i class="fas fa-save" style="margin-right: 0.5rem"></i> Save
+            Student Record
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── DELETE CONFIRM MODAL ── -->
+    <div id="delete-modal" class="modal-overlay hidden">
+      <div class="delete-modal-content">
+        <div class="delete-icon-circle">
+          <i class="fas fa-trash-alt"></i>
+        </div>
+        <h3 style="margin-bottom: 0.5rem">Delete Student Record?</h3>
+        <p class="text-muted" style="font-size: 0.95rem; margin-bottom: 0.5rem">
+          You are about to permanently delete
+        </p>
+        <p
+          style="
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--jgs-dark);
+            margin-bottom: 0.25rem;
+          "
+          id="delete-student-name"
+        >
+          —
+        </p>
+        <p
+          style="
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+          "
+          id="delete-student-id"
+        >
+          —
+        </p>
+        <p
+          class="text-muted"
+          style="
+            font-size: 0.82rem;
+            margin-bottom: 2rem;
+            padding: 0.75rem 1rem;
+            background: rgba(225, 29, 72, 0.05);
+            border-radius: 8px;
+            border: 1px solid rgba(225, 29, 72, 0.15);
+          "
+        >
+          <i
+            class="fas fa-exclamation-triangle"
+            style="color: var(--danger); margin-right: 0.4rem"
+          ></i>
+          This action <strong>cannot be undone.</strong> All academic records,
+          attendance and fee data for this student will be permanently removed.
+        </p>
+        <div class="flex gap-4">
+          <button
+            class="btn btn-outline"
+            style="flex: 1; border-radius: 12px"
+            onclick="ui.closeModal('delete-modal')"
+          >
+            <i class="fas fa-arrow-left" style="margin-right: 0.4rem"></i>
+            Cancel
+          </button>
+          <button
+            class="btn"
+            id="confirm-delete-btn"
+            style="
+              flex: 1.5;
+              border-radius: 12px;
+              background: var(--danger);
+              color: white;
+              box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3);
+            "
+            onclick="adminPanel.confirmDelete()"
+          >
+            <i class="fas fa-trash-alt" style="margin-right: 0.4rem"></i> Yes,
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marks Modal -->
+    <div id="marks-modal" class="modal-overlay hidden">
+      <div class="modal-content" style="max-width: 950px">
+        <button
+          onclick="ui.closeModal('marks-modal')"
+          style="
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1.25rem;
+          "
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <h2 class="mb-2">Academic Grades Update</h2>
+        <div
+          class="flex items-center justify-between mb-6 pb-4"
+          style="border-bottom: 1px solid var(--border-color)"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              style="
+                width: 40px;
+                height: 40px;
+                background: var(--bg-body);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--jgs-blue);
+              "
+            >
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div>
+              <strong
+                id="marks-stu-name"
+                style="font-size: 1.1rem; display: block"
+                >Name</strong
+              >
+              <span
+                id="marks-stu-id"
+                class="text-muted fw-bold"
+                style="font-size: 0.85rem"
+                >ID</span
+              >
+            </div>
+          </div>
+          <select
+            id="marks-sem-select"
+            class="form-control"
+            style="
+              width: auto;
+              padding: 0.5rem 1rem;
+              border-radius: 50px;
+              font-weight: bold;
+            "
+            onchange="teacherPanel.loadMarksTable()"
+          ></select>
+        </div>
+        <div class="table-container mb-6">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Mid 1 (20)</th>
+                <th>Mid 2 (20)</th>
+                <th>Internal (40)</th>
+                <th>External (60)</th>
+                <th>Total</th>
+                <th>Grade</th>
+                <th>Credits</th>
+              </tr>
+            </thead>
+            <tbody id="marks-tbody"></tbody>
+          </table>
+        </div>
+        <button
+          class="btn btn-blue"
+          onclick="teacherPanel.saveMarks()"
+          style="width: 100%; padding: 1rem"
+        >
+          <i class="fas fa-save" style="margin-right: 0.5rem"></i> Finalize
+          Grades to Database
+        </button>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-edit-modal" class="modal-overlay hidden">
+      <div class="modal-content" style="max-width: 420px">
+        <button
+          onclick="ui.closeModal('profile-edit-modal')"
+          style="
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: var(--text-muted);
+          "
+        >
+          <i class="fas fa-times"></i>
+        </button>
+        <h2 class="mb-6">Account Settings</h2>
+        <form onsubmit="ui.saveProfile(event)">
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input
+              type="text"
+              id="edit-profile-name"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="form-group mb-6">
+            <label class="form-label">Security PIN</label>
+            <input
+              type="password"
+              id="edit-profile-pass"
+              class="form-control"
+              required
+            />
+          </div>
+          <div class="flex gap-4">
+            <button
+              type="button"
+              class="btn btn-outline"
+              style="flex: 1; border-radius: 12px"
+              onclick="ui.closeModal('profile-edit-modal')"
+            >
+              Discard
+            </button>
+            <button
+              type="submit"
+              class="btn btn-blue"
+              style="flex: 1.5; border-radius: 12px"
+            >
+              <i class="fas fa-save" style="margin-right: 0.5rem"></i> Save
+              Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script>
+      const state = { currentUser: null, students: [], teachers: [] };
+
+      /* ── Branch colours ── */
+      const branchColors = {
+        CSE: { bg: "rgba(10,17,40,0.07)", color: "#0a1128" },
+        ECE: { bg: "rgba(5,150,105,0.1)", color: "#059669" },
+        "AI & ML": { bg: "rgba(205,164,52,0.12)", color: "#cda434" },
+        Mechanical: { bg: "rgba(217,119,6,0.1)", color: "#d97706" },
+        Civil: { bg: "rgba(99,102,241,0.1)", color: "#6366f1" },
+        MBA: { bg: "rgba(225,29,72,0.1)", color: "#e11d48" },
+      };
+      const branchColor = (b) =>
+        branchColors[b] || { bg: "var(--bg-body)", color: "var(--text-main)" };
+
+      /* ── Utils ── */
+      const utils = {
+        toast: (msg, type = "success") => {
+          const c = document.getElementById("toast-container");
+          const t = document.createElement("div");
+          t.className = `toast ${type}`;
+          t.innerHTML = `<i class="fas fa-${type === "success" ? "check" : "exclamation"}-circle"></i> <span>${msg}</span>`;
+          c.appendChild(t);
+          setTimeout(() => {
+            t.style.opacity = 0;
+            t.style.transform = "translateY(100%)";
+            setTimeout(() => t.remove(), 300);
+          }, 3000);
+        },
+        currency: (amt) =>
+          new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0,
+          }).format(amt),
+        calculateGrade: (total) => {
+          if (total >= 90) return { g: "O", p: 10 };
+          if (total >= 80) return { g: "A+", p: 9 };
+          if (total >= 70) return { g: "A", p: 8 };
+          if (total >= 60) return { g: "B+", p: 7 };
+          if (total >= 50) return { g: "B", p: 6 };
+          if (total >= 40) return { g: "C", p: 5 };
+          return { g: "F", p: 0 };
+        },
+        initials: (name) => {
+          const p = (name || "").trim().split(" ").filter(Boolean);
+          if (!p.length) return "?";
+          if (p.length === 1) return p[0][0].toUpperCase();
+          return (p[0][0] + p[p.length - 1][0]).toUpperCase();
+        },
+      };
+
+      /* ── AUTH ── */
+      const auth = {
+        seedData: () => {
+          const VER = "jgs_v9_20students";
+          if (localStorage.getItem("jgs_erp_version") !== VER) {
+            localStorage.removeItem("studentsData");
+            localStorage.removeItem("teachersData");
+            localStorage.setItem("jgs_erp_version", VER);
+          }
+
+          state.students =
+            JSON.parse(localStorage.getItem("studentsData")) || [];
+          state.teachers =
+            JSON.parse(localStorage.getItem("teachersData")) || [];
+
+          if (state.teachers.length === 0) {
+            state.teachers = [
+              {
+                id: "EMP202601",
+                name: "Dr. Ramesh Kumar",
+                department: "CSE",
+                experience: "12 Years",
+                subjects: [
+                  "Data Structures",
+                  "Java OOP",
+                  "Operating Systems",
+                  "Compiler Design",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+              {
+                id: "EMP202602",
+                name: "Prof. Anita Desai",
+                department: "ECE",
+                experience: "8 Years",
+                subjects: [
+                  "Circuit Theory",
+                  "Digital Logic",
+                  "VLSI Design",
+                  "Signals & Systems",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+              {
+                id: "EMP202603",
+                name: "Dr. Vikram Singh",
+                department: "AI & ML",
+                experience: "15 Years",
+                subjects: [
+                  "Machine Learning",
+                  "Deep Learning",
+                  "Python Basics",
+                  "NLP",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+              {
+                id: "EMP202604",
+                name: "Prof. Sarah Thomas",
+                department: "EEE",
+                experience: "6 Years",
+                subjects: [
+                  "Power Systems",
+                  "Control Systems",
+                  "Electrical Circuits",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+              {
+                id: "EMP202605",
+                name: "Dr. Mohan Reddy",
+                department: "Mechanical",
+                experience: "20 Years",
+                subjects: [
+                  "Thermodynamics",
+                  "Fluid Mechanics",
+                  "Engineering Mechanics",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+              {
+                id: "EMP202606",
+                name: "Prof. Lakshmi Narayan",
+                department: "Civil",
+                experience: "10 Years",
+                subjects: [
+                  "Structural Analysis",
+                  "Surveying",
+                  "Solid Mechanics",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+              {
+                id: "EMP202607",
+                name: "Dr. Priya Sharma",
+                department: "MBA",
+                experience: "14 Years",
+                subjects: [
+                  "Principles of Management",
+                  "Corporate Finance",
+                  "HR Management",
+                ],
+                role: "teacher",
+                password: "teacher123",
+              },
+            ];
+            localStorage.setItem(
+              "teachersData",
+              JSON.stringify(state.teachers),
+            );
+          }
+
+          if (state.students.length === 0) {
+            const roster = [
+              {
+                name: "Siddu Nituri",
+                branch: "CSE",
+                semester: 3,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Giridhar Reddy",
+                branch: "CSE",
+                semester: 3,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Bharath Simha Reddy",
+                branch: "AI & ML",
+                semester: 3,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Jayasimha Reddy",
+                branch: "ECE",
+                semester: 3,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Sreekar Reddy",
+                branch: "CSE",
+                semester: 5,
+                totalFees: 120000,
+                admissionType: "Management",
+              },
+              {
+                name: "Sandeep Desoju",
+                branch: "Mechanical",
+                semester: 5,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Sagar Yerra",
+                branch: "Civil",
+                semester: 5,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Vivek Satram",
+                branch: "AI & ML",
+                semester: 5,
+                totalFees: 120000,
+                admissionType: "Management",
+              },
+              {
+                name: "Sujith Reddy",
+                branch: "CSE",
+                semester: 1,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Abhishek Daram",
+                branch: "ECE",
+                semester: 1,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Ajay Kumar",
+                branch: "MBA",
+                semester: 1,
+                totalFees: 120000,
+                admissionType: "Management",
+              },
+              {
+                name: "Harsha Raju",
+                branch: "CSE",
+                semester: 7,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Venkata Gowtham",
+                branch: "Mechanical",
+                semester: 7,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Akhila Kavali",
+                branch: "AI & ML",
+                semester: 7,
+                totalFees: 120000,
+                admissionType: "Management",
+              },
+              {
+                name: "Konda Bhavya",
+                branch: "Civil",
+                semester: 7,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Hepsibha",
+                branch: "ECE",
+                semester: 3,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Balaji Narayan",
+                branch: "CSE",
+                semester: 5,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Kavitha",
+                branch: "MBA",
+                semester: 5,
+                totalFees: 120000,
+                admissionType: "Management",
+              },
+              {
+                name: "Charan Singh",
+                branch: "Mechanical",
+                semester: 3,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+              {
+                name: "Amar Gupta",
+                branch: "ECE",
+                semester: 1,
+                totalFees: 85000,
+                admissionType: "EAMCET",
+              },
+            ];
+
+            const getSubjects = (branch, sem) => {
+              const map = {
+                CSE: [
+                  "Programming in C",
+                  "Data Structures",
+                  "Java OOP",
+                  "DBMS",
+                  "Operating Systems",
+                  "Computer Networks",
+                  "AI & ML",
+                  "Cloud Computing",
+                ],
+                ECE: [
+                  "Circuit Theory",
+                  "Electronic Devices",
+                  "Digital Logic",
+                  "Signals & Systems",
+                  "Microprocessors",
+                  "VLSI Design",
+                  "Embedded Systems",
+                  "IoT",
+                ],
+                "AI & ML": [
+                  "Python Basics",
+                  "Data Structures",
+                  "Statistics for ML",
+                  "Machine Learning",
+                  "Deep Learning",
+                  "NLP",
+                  "Computer Vision",
+                  "Reinforcement Learning",
+                ],
+                Mechanical: [
+                  "Engineering Graphics",
+                  "Engineering Mechanics",
+                  "Thermodynamics",
+                  "Fluid Mechanics",
+                  "Kinematics",
+                  "Heat Transfer",
+                  "CAD/CAM",
+                  "Automobile Engg",
+                ],
+                Civil: [
+                  "Engineering Mechanics",
+                  "Surveying",
+                  "Solid Mechanics",
+                  "Fluid Mechanics",
+                  "Structural Analysis",
+                  "Geotechnical Engg",
+                  "Transportation Engg",
+                  "Construction Mgmt",
+                ],
+                MBA: [
+                  "Principles of Management",
+                  "Business Communication",
+                  "Managerial Economics",
+                  "Financial Accounting",
+                  "Marketing Management",
+                  "HR Management",
+                  "Business Analytics",
+                  "Strategic Management",
+                ],
+              };
+              const b = map[branch] || map["CSE"];
+              return [
+                { name: b[(sem - 1) % b.length], credits: 3 },
+                { name: b[sem % b.length], credits: 3 },
+                {
+                  name:
+                    branch === "MBA"
+                      ? `Case Study ${sem}`
+                      : `Applied Mathematics ${sem}`,
+                  credits: 3,
+                },
+                {
+                  name: branch === "MBA" ? `Seminar ${sem}` : `Lab ${sem}`,
+                  credits: 1.5,
+                },
+              ];
+            };
+
+            const rnd = (min, max) =>
+              Math.floor(Math.random() * (max - min + 1)) + min;
+
+            state.students = roster.map((r, i) => {
+              const pastResults = [];
+              let cgpaSum = 0;
+
+              for (let s = 1; s <= r.semester; s++) {
+                let semGp = 0,
+                  semCr = 0;
+                const subjects = getSubjects(r.branch, s).map((sub) => {
+                  const mid1 = rnd(10, 20),
+                    mid2 = rnd(10, 20);
+                  const internal = mid1 + mid2;
+                  const external = rnd(20, 60);
+                  const total = internal + external;
+                  const gi = utils.calculateGrade(total);
+                  semGp += gi.p * sub.credits;
+                  semCr += sub.credits;
+                  return {
+                    ...sub,
+                    mid1,
+                    mid2,
+                    internal,
+                    external,
+                    total,
+                    grade: gi.g,
+                  };
+                });
+                const sgpa = (semGp / semCr).toFixed(2);
+                cgpaSum += parseFloat(sgpa);
+                pastResults.push({ semester: s, sgpa, subjects });
+              }
+
+              const attendanceRecords = Array.from({ length: 31 }, (_, idx) => {
+                const d = new Date(2026, 4, idx + 1);
+                if (d.getDay() === 0 || d.getDay() === 6) return "H";
+                return Math.random() > 0.15 ? "P" : "A";
+              });
+              const present = attendanceRecords.filter((x) => x === "P").length;
+              const working = attendanceRecords.filter(
+                (x) => x === "P" || x === "A",
+              ).length;
+              const attendance =
+                working > 0 ? Math.round((present / working) * 100) : 0;
+              const paidFees = rnd(0, r.totalFees);
+
+              return {
+                id: `JGS2026${String(i + 1).padStart(3, "0")}`,
+                name: r.name,
+                branch: r.branch,
+                semester: r.semester,
+                totalFees: r.totalFees,
+                paidFees,
+                admissionType: r.admissionType,
+                cgpa: (cgpaSum / r.semester).toFixed(2),
+                attendanceRecords,
+                attendance,
+                course: r.branch === "MBA" ? "MBA" : "B.Tech",
+                hostel: Math.random() > 0.5 ? "Hosteler" : "Day Scholar",
+                transport: Math.random() > 0.5 ? "College Bus" : "Self",
+                password: "password123",
+                pastResults,
+                photo: null,
+              };
+            });
+
+            localStorage.setItem(
+              "studentsData",
+              JSON.stringify(state.students),
+            );
+          }
+        },
+
+        handleLogin: (e) => {
+          e.preventDefault();
+          const id = document.getElementById("staff-login-id").value.trim();
+          const pass = document.getElementById("staff-login-pass").value.trim();
+          const type =
+            document.querySelector(".tab-btn.active").id === "tab-admin"
+              ? "admin"
+              : "teacher";
+          if (type === "admin") {
+            if (id === "admin" && pass === "admin123") {
+              state.currentUser = {
+                role: "admin",
+                name: "System Administrator",
+              };
+              auth.success();
+            } else utils.toast("Invalid Admin Credentials", "error");
+          } else {
+            const t = state.teachers.find(
+              (t) => t.id === id && t.password === pass,
+            );
+            if (t) {
+              state.currentUser = t;
+              auth.success();
+            } else utils.toast("Invalid Teacher Credentials", "error");
+          }
+        },
+
+        success: () => {
+          sessionStorage.setItem(
+            "jgs_session",
+            JSON.stringify(state.currentUser),
+          );
+          ui.initApp();
+          utils.toast(`Welcome, ${state.currentUser.name}`);
+        },
+
+        logout: () => {
+          sessionStorage.removeItem("jgs_session");
+          window.location.reload();
+        },
+      };
+
+      /* ── UI ── */
+      const ui = {
+        switchLoginTab: (tab) => {
+          document
+            .getElementById("tab-admin")
+            .classList.toggle("active", tab === "admin");
+          document
+            .getElementById("tab-teacher")
+            .classList.toggle("active", tab === "teacher");
+          document.getElementById("login-id-label").innerText =
+            tab === "admin" ? "Admin ID" : "Teacher ID";
+          document.getElementById("staff-login-id").placeholder =
+            tab === "admin" ? "admin" : "e.g. EMP202601";
+        },
+
+        initApp: () => {
+          document.getElementById("staff-login-view").classList.add("hidden");
+          document.getElementById("app-view").classList.remove("hidden");
+          document.getElementById("user-display-name").innerText =
+            state.currentUser.name;
+          document.getElementById("user-role-badge").innerText =
+            state.currentUser.role === "admin"
+              ? "Super Admin"
+              : `Faculty – ${state.currentUser.department}`;
+          if (state.currentUser.role === "admin") {
+            document.getElementById("admin-menu").classList.remove("hidden");
+            ui.navigate("admin-dashboard");
+          } else {
+            document.getElementById("teacher-menu").classList.remove("hidden");
+            ui.navigate("teacher-dashboard");
+          }
+        },
+
+        navigate: (viewId) => {
+          document
+            .querySelectorAll(".nav-item")
+            .forEach((el) => el.classList.remove("active"));
+          document.querySelectorAll(".nav-item").forEach((el) => {
+            if (
+              el.getAttribute("onclick") &&
+              el.getAttribute("onclick").includes(viewId)
+            )
+              el.classList.add("active");
+          });
+          const titles = {
+            "admin-dashboard": {
+              t: "Executive Dashboard",
+              s: "Institute Wide Overview",
+            },
+            "admin-students": {
+              t: "Student Directory",
+              s: "Manage central records",
+            },
+            "admin-teachers": {
+              t: "Faculty Roster",
+              s: "Manage departmental staff",
+            },
+            "admin-fees": {
+              t: "Financial Operations",
+              s: "Fee Collection & Defaulters",
+            },
+            "teacher-dashboard": {
+              t: "Faculty Dashboard",
+              s: "Departmental Overview",
+            },
+            "teacher-marks": {
+              t: "Academic Grades",
+              s: "Update internal & external marks",
+            },
+            "teacher-attendance": {
+              t: "Daily Attendance",
+              s: "Mark student presence",
+            },
+          };
+          document.getElementById("page-title").innerText = titles[viewId].t;
+          document.getElementById("page-subtitle").innerText = titles[viewId].s;
+
+          let content = "";
+          if (viewId === "admin-dashboard")
+            content = adminPanel.renderDashboard();
+          if (viewId === "admin-students")
+            content = adminPanel.renderStudents();
+          if (viewId === "admin-fees") content = adminPanel.renderFees();
+          if (viewId === "admin-teachers")
+            content = adminPanel.renderTeachers();
+          if (viewId === "teacher-dashboard")
+            content = teacherPanel.renderDashboard();
+          if (viewId === "teacher-marks") content = teacherPanel.renderMarks();
+          if (viewId === "teacher-attendance")
+            content = teacherPanel.renderAttendance();
+          document.getElementById("content-area").innerHTML = content;
+        },
+
+        openModal: (id) =>
+          document.getElementById(id).classList.remove("hidden"),
+        closeModal: (id) => document.getElementById(id).classList.add("hidden"),
+
+        openEditProfile: () => {
+          document.getElementById("edit-profile-name").value =
+            state.currentUser.name;
+          document.getElementById("edit-profile-pass").value =
+            state.currentUser.password || "";
+          ui.openModal("profile-edit-modal");
+        },
+
+        saveProfile: (e) => {
+          e.preventDefault();
+          state.currentUser.name =
+            document.getElementById("edit-profile-name").value;
+          const pass = document.getElementById("edit-profile-pass").value;
+          if (state.currentUser.role !== "admin") {
+            state.currentUser.password = pass;
+            const idx = state.teachers.findIndex(
+              (t) => t.id === state.currentUser.id,
+            );
+            if (idx !== -1) {
+              state.teachers[idx] = state.currentUser;
+              localStorage.setItem(
+                "teachersData",
+                JSON.stringify(state.teachers),
+              );
+            }
+          }
+          sessionStorage.setItem(
+            "jgs_session",
+            JSON.stringify(state.currentUser),
+          );
+          document.getElementById("user-display-name").innerText =
+            state.currentUser.name;
+          ui.closeModal("profile-edit-modal");
+          utils.toast("Profile updated!");
+        },
+      };
+
+      /* ── ADMIN PANEL ── */
+      const adminPanel = {
+        _search: "",
+        _branch: "All",
+        _pendingDeleteId: null /* ← stores the ID of student to be deleted */,
+
+        renderDashboard: () => {
+          const collected = state.students.reduce((s, x) => s + x.paidFees, 0);
+          const due = state.students.reduce(
+            (s, x) => s + (x.totalFees - x.paidFees),
+            0,
+          );
+          return `
+          <div class="grid grid-4 gap-6 mb-8">
+            <div class="card" style="border-bottom:4px solid var(--jgs-blue);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Total Students</p>
+              <h2 style="font-size:2.5rem;margin:0;color:var(--jgs-blue);">${state.students.length}</h2>
+            </div>
+            <div class="card" style="border-bottom:4px solid var(--jgs-gold);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Active Faculty</p>
+              <h2 style="font-size:2.5rem;margin:0;color:var(--jgs-gold);">${state.teachers.length}</h2>
+            </div>
+            <div class="card" style="border-bottom:4px solid var(--success);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Revenue Realized</p>
+              <h2 class="text-success" style="font-size:2rem;margin:0;">${utils.currency(collected)}</h2>
+            </div>
+            <div class="card" style="border-bottom:4px solid var(--danger);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Outstanding Dues</p>
+              <h2 class="text-danger" style="font-size:2rem;margin:0;">${utils.currency(due)}</h2>
+            </div>
+          </div>
+          <div class="grid grid-2 gap-8">
+            <div class="card">
+              <h3 class="mb-6">Branch Distribution</h3>
+              <div class="flex items-center gap-8">
+                <div class="pie-chart-container"></div>
+                <ul style="list-style:none;padding:0;flex:1;">
+                  ${["CSE", "ECE", "AI & ML", "Mechanical", "Civil", "MBA"]
+                    .map((b) => {
+                      const count = state.students.filter(
+                        (s) => s.branch === b,
+                      ).length;
+                      const bc = branchColor(b);
+                      return `<li class="flex justify-between mb-3">
+                      <span class="flex items-center gap-2">
+                        <div style="width:10px;height:10px;background:${bc.color};border-radius:3px;"></div>${b}
+                      </span><strong>${count}</strong></li>`;
+                    })
+                    .join("")}
+                </ul>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="mb-6">Campus Directives</h3>
+              <ul style="list-style:none;padding:0;">
+                <li class="mb-4 pb-4" style="border-bottom:1px solid var(--border-color);">
+                  <strong style="color:var(--jgs-blue);display:block;margin-bottom:0.25rem;">End Semester Examinations</strong>
+                  <span class="text-muted" style="font-size:0.85rem;">Commencing 15th Nov 2026</span>
+                </li>
+                <li class="mb-4 pb-4" style="border-bottom:1px solid var(--border-color);">
+                  <strong style="color:var(--jgs-gold);display:block;margin-bottom:0.25rem;">Annual Tech Symposium</strong>
+                  <span class="text-muted" style="font-size:0.85rem;">Main Auditorium | 10th Dec 2026</span>
+                </li>
+                <li>
+                  <strong class="text-success" style="display:block;margin-bottom:0.25rem;">Microsoft Placement Drive</strong>
+                  <span class="text-muted" style="font-size:0.85rem;">Placement Cell | 05th Jan 2027</span>
+                </li>
+              </ul>
+            </div>
+          </div>`;
+        },
+
+        renderStudents: () => {
+          const search = adminPanel._search.toLowerCase();
+          const branch = adminPanel._branch;
+          const filtered = state.students.filter((s) => {
+            const ms =
+              s.name.toLowerCase().includes(search) ||
+              s.id.toLowerCase().includes(search);
+            const mb = branch === "All" || s.branch === branch;
+            return ms && mb;
+          });
+          const branches = [
+            "All",
+            ...new Set(state.students.map((s) => s.branch)),
+          ];
+
+          return `
+          <div class="card">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6 pb-4"
+                 style="border-bottom:1px solid var(--border-color);flex-wrap:wrap;gap:1rem;">
+              <div>
+                <h3 style="margin:0;">Master Directory</h3>
+                <p class="text-muted" style="font-size:0.85rem;margin-top:0.25rem;">
+                  Showing <strong>${filtered.length}</strong> of <strong>${state.students.length}</strong> students
+                </p>
+              </div>
+              <button class="btn btn-blue" onclick="adminPanel.openStudentModal()">
+                <i class="fas fa-user-plus" style="margin-right:0.5rem;"></i> Register Student
+              </button>
+            </div>
+
+            <!-- Search + Filter -->
+            <div class="flex gap-4 mb-6 flex-wrap">
+              <div style="position:relative;flex:1;min-width:220px;">
+                <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;"></i>
+                <input type="text" placeholder="Search by name or Roll No…" class="form-control"
+                       style="padding-left:2.75rem;border-radius:50px;"
+                       value="${adminPanel._search}"
+                       oninput="adminPanel._search=this.value;ui.navigate('admin-students');" />
+              </div>
+              <select class="form-control"
+                      style="width:auto;border-radius:50px;font-weight:600;padding:0.6rem 1.25rem;"
+                      onchange="adminPanel._branch=this.value;ui.navigate('admin-students');">
+                ${branches.map((b) => `<option value="${b}" ${b === branch ? "selected" : ""}>${b}</option>`).join("")}
+              </select>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:48px;">#</th>
+                    <th>Student Name</th>
+                    <th>Roll No.</th>
+                    <th>Branch</th>
+                    <th>Sem</th>
+                    <th>Admission</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${
+                    filtered.length === 0
+                      ? `<tr><td colspan="7" class="text-center text-muted" style="padding:3rem;">
+                         <i class="fas fa-search" style="font-size:2rem;opacity:0.2;display:block;margin-bottom:0.75rem;"></i>
+                         No students match your search.
+                       </td></tr>`
+                      : filtered
+                          .map((s, i) => {
+                            const bc = branchColor(s.branch);
+                            const ini = utils.initials(s.name);
+                            return `
+                          <tr>
+                            <td class="text-muted fw-bold" style="font-size:0.8rem;">${i + 1}</td>
+
+                            <!-- Name + Avatar -->
+                            <td>
+                              <div class="flex items-center gap-3">
+                                <div style="width:42px;height:42px;border-radius:10px;flex-shrink:0;
+                                            background:${bc.bg};border:1px solid ${bc.color}33;
+                                            display:flex;align-items:center;justify-content:center;
+                                            font-weight:800;font-size:0.78rem;color:${bc.color};">
+                                  ${s.photo ? `<img src="${s.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;">` : ini}
+                                </div>
+                                <span style="font-weight:700;color:var(--jgs-dark);font-size:0.95rem;">${s.name}</span>
+                              </div>
+                            </td>
+
+                            <td style="font-weight:700;color:var(--jgs-blue);font-size:0.82rem;">${s.id}</td>
+                            <td><span class="badge" style="background:${bc.bg};color:${bc.color};border:1px solid ${bc.color}33;">${s.branch}</span></td>
+                            <td><span class="badge">Sem ${s.semester}</span></td>
+                            <td>
+                              <span class="badge ${s.admissionType === "Management" ? "badge-warning" : "badge-success"}"
+                                    style="font-size:0.7rem;">
+                                ${s.admissionType}
+                              </span>
+                            </td>
+
+                            <!-- Actions: Edit + Delete -->
+                            <td>
+                              <div class="flex items-center gap-2">
+                                <button class="btn btn-outline btn-sm" style="border-radius:8px;"
+                                        onclick="adminPanel.editStudent('${s.id}')">
+                                  <i class="fas fa-edit" style="margin-right:0.25rem;"></i> Edit
+                                </button>
+                                <button class="btn btn-danger-outline btn-sm" style="border-radius:8px;"
+                                        onclick="adminPanel.openDeleteModal('${s.id}')">
+                                  <i class="fas fa-trash-alt" style="margin-right:0.25rem;"></i> Delete
+                                </button>
+                              </div>
+                            </td>
+                          </tr>`;
+                          })
+                          .join("")
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        },
+
+        renderFees: () => {
+          const defaulters = state.students.filter(
+            (s) => s.totalFees - s.paidFees > 0,
+          );
+          return `
+          <div class="card">
+            <h3 class="mb-6 pb-4" style="border-bottom:1px solid var(--border-color);">Defaulters Matrix</h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Roll No.</th><th>Student Name</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  ${defaulters
+                    .map((s, i) => {
+                      const due = s.totalFees - s.paidFees;
+                      return `<tr>
+                      <td class="text-muted fw-bold" style="font-size:0.8rem;">${i + 1}</td>
+                      <td style="font-weight:700;color:var(--jgs-blue);font-size:0.82rem;">${s.id}</td>
+                      <td style="font-weight:700;">${s.name}</td>
+                      <td>${utils.currency(s.totalFees)}</td>
+                      <td style="color:var(--success);font-weight:700;">${utils.currency(s.paidFees)}</td>
+                      <td style="color:var(--danger);font-weight:700;">${utils.currency(due)}</td>
+                      <td><span class="badge badge-danger">Unpaid</span></td>
+                    </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        },
+
+        renderTeachers: () => `
+        <div class="card">
+          <h3 class="mb-6 pb-4" style="border-bottom:1px solid var(--border-color);">Faculty List</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr><th>Staff ID</th><th>Name</th><th>Department</th><th>Experience</th><th>Subjects</th></tr>
+              </thead>
+              <tbody>
+                ${state.teachers
+                  .map(
+                    (t) => `
+                  <tr>
+                    <td style="font-weight:700;color:var(--jgs-blue);">${t.id}</td>
+                    <td style="font-weight:700;">${t.name}</td>
+                    <td><span class="badge" style="background:rgba(205,164,52,0.1);color:var(--jgs-gold);border:none;">${t.department}</span></td>
+                    <td style="color:var(--success);font-weight:700;">${t.experience || "N/A"}</td>
+                    <td class="text-muted" style="font-size:0.85rem;">${(t.subjects || []).join(", ")}</td>
+                  </tr>`,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>`,
+
+        openStudentModal: () => {
+          document.getElementById("student-modal-title").innerText =
+            "Register New Student";
+          [
+            "stu-edit-id",
+            "stu-name",
+            "stu-sem",
+            "stu-fees",
+            "stu-paid",
+          ].forEach((id) => (document.getElementById(id).value = ""));
+          ui.openModal("student-modal");
+        },
+
+        editStudent: (id) => {
+          const s = state.students.find((x) => x.id === id);
+          document.getElementById("student-modal-title").innerText =
+            "Modify Record";
+          document.getElementById("stu-edit-id").value = s.id;
+          document.getElementById("stu-name").value = s.name;
+          document.getElementById("stu-branch").value = s.branch;
+          document.getElementById("stu-sem").value = s.semester;
+          document.getElementById("stu-fees").value = s.totalFees;
+          document.getElementById("stu-paid").value = s.paidFees;
+          document.getElementById("stu-adm").value =
+            s.admissionType || "EAMCET";
+          ui.openModal("student-modal");
+        },
+
+        /* ── Open delete confirmation modal ── */
+        openDeleteModal: (id) => {
+          const s = state.students.find((x) => x.id === id);
+          if (!s) return;
+          adminPanel._pendingDeleteId = id;
+          document.getElementById("delete-student-name").innerText = s.name;
+          document.getElementById("delete-student-id").innerText =
+            `Roll No: ${s.id} | ${s.branch} — Sem ${s.semester}`;
+          ui.openModal("delete-modal");
+        },
+
+        /* ── Execute delete after confirmation ── */
+        confirmDelete: () => {
+          const id = adminPanel._pendingDeleteId;
+          if (!id) return;
+          const idx = state.students.findIndex((x) => x.id === id);
+          if (idx === -1) return;
+
+          const name = state.students[idx].name;
+          state.students.splice(idx, 1); /* remove from array */
+          localStorage.setItem(
+            "studentsData",
+            JSON.stringify(state.students),
+          ); /* persist */
+
+          adminPanel._pendingDeleteId = null;
+          ui.closeModal("delete-modal");
+          ui.navigate("admin-students");
+          utils.toast(`${name} has been deleted.`, "error");
+        },
+
+        saveStudent: (e) => {
+          e.preventDefault();
+          const id = document.getElementById("stu-edit-id").value;
+          const data = {
+            name: document.getElementById("stu-name").value.trim(),
+            branch: document.getElementById("stu-branch").value,
+            semester: parseInt(document.getElementById("stu-sem").value),
+            totalFees: parseInt(document.getElementById("stu-fees").value),
+            paidFees: parseInt(document.getElementById("stu-paid").value),
+            admissionType: document.getElementById("stu-adm").value,
+          };
+
+          if (id) {
+            const idx = state.students.findIndex((x) => x.id === id);
+            state.students[idx] = { ...state.students[idx], ...data };
+            utils.toast("Record updated!");
+          } else {
+            const newId = `JGS2026${String(state.students.length + 1).padStart(3, "0")}`;
+            state.students.push({
+              ...data,
+              id: newId,
+              password: "password123",
+              cgpa: "0.00",
+              attendance: 100,
+              attendanceRecords: Array(31).fill("P"),
+              pastResults: [
+                {
+                  semester: data.semester,
+                  sgpa: "0.00",
+                  subjects: [
+                    {
+                      name: "Core 1",
+                      credits: 3,
+                      mid1: 0,
+                      mid2: 0,
+                      internal: 0,
+                      external: 0,
+                      total: 0,
+                      grade: "F",
+                    },
+                    {
+                      name: "Core 2",
+                      credits: 3,
+                      mid1: 0,
+                      mid2: 0,
+                      internal: 0,
+                      external: 0,
+                      total: 0,
+                      grade: "F",
+                    },
+                    {
+                      name: "Mathematics",
+                      credits: 3,
+                      mid1: 0,
+                      mid2: 0,
+                      internal: 0,
+                      external: 0,
+                      total: 0,
+                      grade: "F",
+                    },
+                    {
+                      name: "Lab",
+                      credits: 1.5,
+                      mid1: 0,
+                      mid2: 0,
+                      internal: 0,
+                      external: 0,
+                      total: 0,
+                      grade: "F",
+                    },
+                  ],
+                },
+              ],
+              photo: null,
+            });
+            utils.toast("Student registered!");
+          }
+          localStorage.setItem("studentsData", JSON.stringify(state.students));
+          ui.closeModal("student-modal");
+          ui.navigate("admin-students");
+        },
+      };
+
+      /* ── TEACHER PANEL ── */
+      const teacherPanel = {
+        currentEditingStudentId: null,
+        currentAttendanceDate: "2026-05-15",
+
+        renderDashboard: () => {
+          const dept = state.currentUser.department;
+          const ds = state.students.filter((s) => s.branch === dept);
+          return `
+          <div class="grid grid-4 gap-6 mb-8">
+            <div class="card" style="border-bottom:4px solid var(--jgs-blue);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Department</p>
+              <h2 style="font-size:2rem;margin:0;color:var(--jgs-blue);">${dept}</h2>
+            </div>
+            <div class="card" style="border-bottom:4px solid var(--jgs-gold);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">My Students</p>
+              <h2 style="font-size:2.5rem;margin:0;color:var(--jgs-gold);">${ds.length}</h2>
+            </div>
+            <div class="card" style="border-bottom:4px solid var(--success);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Experience</p>
+              <h2 class="text-success" style="font-size:2.5rem;margin:0;">${state.currentUser.experience || "N/A"}</h2>
+            </div>
+            <div class="card" style="border-bottom:4px solid var(--warning);">
+              <p class="text-muted mb-2 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">Academic Term</p>
+              <h2 style="font-size:2.5rem;margin:0;color:var(--warning);">Active</h2>
+            </div>
+            <div class="card" style="grid-column:span 4;border-bottom:4px solid var(--jgs-dark);">
+              <p class="text-muted mb-3 fw-bold" style="font-size:0.75rem;text-transform:uppercase;">My Assigned Subjects</p>
+              <div class="flex gap-3 flex-wrap">
+                ${(state.currentUser.subjects || [])
+                  .map(
+                    (sub) =>
+                      `<span class="badge" style="font-size:0.85rem;padding:0.5rem 1rem;">${sub}</span>`,
+                  )
+                  .join("")}
+              </div>
+            </div>
+          </div>`;
+        },
+
+        renderMarks: () => {
+          const ds = state.students.filter(
+            (s) => s.branch === state.currentUser.department,
+          );
+          return `
+          <div class="card">
+            <h3 class="mb-6 pb-4" style="border-bottom:1px solid var(--border-color);">Grade Assessment Terminal</h3>
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr><th>Roll No.</th><th>Student Name</th><th>Term</th><th>CGPA</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                  ${ds
+                    .map(
+                      (s) => `
+                    <tr>
+                      <td style="font-weight:700;color:var(--jgs-blue);font-size:0.82rem;">${s.id}</td>
+                      <td style="font-weight:700;">${s.name}</td>
+                      <td>Sem ${s.semester}</td>
+                      <td><span class="badge ${parseFloat(s.cgpa) >= 8 ? "badge-success" : "badge-warning"}">${s.cgpa}</span></td>
+                      <td>
+                        <button class="btn btn-outline btn-sm" style="border-radius:8px;"
+                                onclick="teacherPanel.openMarksModal('${s.id}')">
+                          <i class="fas fa-edit" style="margin-right:0.25rem;"></i> Assess
+                        </button>
+                      </td>
+                    </tr>`,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+        },
+
+        renderAttendance: () => {
+          const date = teacherPanel.currentAttendanceDate || "2026-05-15";
+          const day = parseInt(date.split("-")[2]) || 1;
+          const idx = Math.min(Math.max(day - 1, 0), 30);
+          const ds = state.students.filter(
+            (s) => s.branch === state.currentUser.department,
+          );
+          return `
+          <div class="card">
+            <div class="flex justify-between items-center mb-6 pb-4 flex-wrap gap-4"
+                 style="border-bottom:1px solid var(--border-color);">
+              <h3 style="margin:0;">Daily Attendance Register</h3>
+              <div class="flex items-center gap-3">
+                <label class="fw-bold" style="color:var(--jgs-blue);font-size:0.8rem;text-transform:uppercase;">
+                  <i class="fas fa-calendar-alt" style="margin-right:0.25rem;"></i> Date:
+                </label>
+                <input type="date" class="form-control"
+                       style="padding:0.5rem 1rem;width:auto;font-weight:bold;border-radius:50px;"
+                       value="${date}" onchange="teacherPanel.changeAttendanceDate(this.value)">
+              </div>
+            </div>
+            <div class="table-container mb-6">
+              <table>
+                <thead>
+                  <tr><th>Roll No.</th><th>Student Name</th><th>Overall %</th><th>Status for ${date}</th></tr>
+                </thead>
+                <tbody>
+                  ${ds
+                    .map((s) => {
+                      const st =
+                        s.attendanceRecords && s.attendanceRecords[idx]
+                          ? s.attendanceRecords[idx]
+                          : "A";
+                      return `
+                      <tr>
+                        <td style="font-weight:700;color:var(--jgs-blue);font-size:0.82rem;">${s.id}</td>
+                        <td style="font-weight:700;">${s.name}</td>
+                        <td><span class="badge ${s.attendance >= 75 ? "badge-success" : "badge-danger"}">${s.attendance || 0}%</span></td>
+                        <td>
+                          <select class="form-control att-dropdown" data-id="${s.id}"
+                                  style="width:auto;padding:0.4rem 1rem;border-radius:8px;font-weight:bold;">
+                            <option value="P" ${st === "P" ? "selected" : ""}>Present</option>
+                            <option value="A" ${st === "A" ? "selected" : ""}>Absent</option>
+                            <option value="H" ${st === "H" ? "selected" : ""}>Holiday</option>
+                          </select>
+                        </td>
+                      </tr>`;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <button class="btn btn-blue" style="border-radius:12px;padding:1rem 2rem;"
+                    onclick="teacherPanel.saveDailyAttendance()">
+              <i class="fas fa-save" style="margin-right:0.5rem;"></i> Commit Register for ${date}
+            </button>
+          </div>`;
+        },
+
+        changeAttendanceDate: (d) => {
+          if (d) {
+            teacherPanel.currentAttendanceDate = d;
+            ui.navigate("teacher-attendance");
+          }
+        },
+
+        saveDailyAttendance: () => {
+          const date = teacherPanel.currentAttendanceDate;
+          const day = parseInt(date.split("-")[2]) || 1;
+          const ri = Math.min(Math.max(day - 1, 0), 30);
+          document.querySelectorAll(".att-dropdown").forEach((dd) => {
+            const i = state.students.findIndex((s) => s.id === dd.dataset.id);
+            if (i !== -1) {
+              const s = state.students[i];
+              if (!s.attendanceRecords || !s.attendanceRecords.length)
+                s.attendanceRecords = Array(31).fill("A");
+              s.attendanceRecords[ri] = dd.value;
+              const p = s.attendanceRecords.filter((r) => r === "P").length;
+              const w = s.attendanceRecords.filter(
+                (r) => r === "P" || r === "A",
+              ).length;
+              s.attendance = w > 0 ? Math.round((p / w) * 100) : 0;
+            }
+          });
+          localStorage.setItem("studentsData", JSON.stringify(state.students));
+          utils.toast(`Register committed for ${date}`);
+          ui.navigate("teacher-attendance");
+        },
+
+        openMarksModal: (id) => {
+          teacherPanel.currentEditingStudentId = id;
+          const s = state.students.find((x) => x.id === id);
+          document.getElementById("marks-stu-name").innerText = s.name;
+          document.getElementById("marks-stu-id").innerText = s.id;
+          const sel = document.getElementById("marks-sem-select");
+          sel.innerHTML = s.pastResults
+            .map(
+              (r) =>
+                `<option value="${r.semester}">Semester ${r.semester}</option>`,
+            )
+            .join("");
+          sel.value = s.pastResults[s.pastResults.length - 1].semester;
+          teacherPanel.loadMarksTable();
+          ui.openModal("marks-modal");
+        },
+
+        loadMarksTable: () => {
+          const id = teacherPanel.currentEditingStudentId;
+          const sem = document.getElementById("marks-sem-select").value;
+          const s = state.students.find((x) => x.id === id);
+          const result = s.pastResults.find((r) => r.semester == sem);
+          document.getElementById("marks-tbody").innerHTML = result.subjects
+            .map(
+              (sub, idx) => `
+          <tr>
+            <td style="font-weight:700;color:var(--jgs-blue);">${sub.name}</td>
+            <td><input type="number" id="mid1-${idx}" class="form-control"
+                       style="border-radius:8px;padding:0.5rem;text-align:center;"
+                       value="${sub.mid1 || 0}" min="0" max="20" oninput="teacherPanel.calcRow(${idx})"></td>
+            <td><input type="number" id="mid2-${idx}" class="form-control"
+                       style="border-radius:8px;padding:0.5rem;text-align:center;"
+                       value="${sub.mid2 || 0}" min="0" max="20" oninput="teacherPanel.calcRow(${idx})"></td>
+            <td><input type="number" id="int-${idx}" class="form-control"
+                       value="${sub.internal}" readonly
+                       style="border-radius:8px;padding:0.5rem;text-align:center;background:rgba(0,0,0,0.03);border-color:transparent;font-weight:700;"></td>
+            <td><input type="number" id="ext-${idx}" class="form-control"
+                       style="border-radius:8px;padding:0.5rem;text-align:center;border-color:var(--jgs-gold);"
+                       value="${sub.external}" min="0" max="60" oninput="teacherPanel.calcRow(${idx})"></td>
+            <td style="text-align:center;"><strong id="tot-${idx}" style="font-size:1.1rem;">${sub.total}</strong></td>
+            <td style="text-align:center;">
+              <strong id="grd-${idx}" class="${sub.grade === "F" ? "text-danger" : "text-success"} badge ${sub.grade === "F" ? "badge-danger" : "badge-success"}">
+                ${sub.grade}
+              </strong>
+            </td>
+            <td style="text-align:center;">${sub.credits}</td>
+          </tr>`,
+            )
+            .join("");
+        },
+
+        calcRow: (idx) => {
+          const m1 =
+            parseInt(document.getElementById(`mid1-${idx}`).value) || 0;
+          const m2 =
+            parseInt(document.getElementById(`mid2-${idx}`).value) || 0;
+          const ext =
+            parseInt(document.getElementById(`ext-${idx}`).value) || 0;
+          const internal = m1 + m2,
+            total = internal + ext;
+          const gi = utils.calculateGrade(total);
+          document.getElementById(`int-${idx}`).value = internal;
+          document.getElementById(`tot-${idx}`).innerText = total;
+          const g = document.getElementById(`grd-${idx}`);
+          g.innerText = gi.g;
+          g.className = `${gi.g === "F" ? "text-danger" : "text-success"} badge ${gi.g === "F" ? "badge-danger" : "badge-success"}`;
+        },
+
+        saveMarks: () => {
+          const id = teacherPanel.currentEditingStudentId;
+          const sem = document.getElementById("marks-sem-select").value;
+          const si = state.students.findIndex((x) => x.id === id);
+          const ri = state.students[si].pastResults.findIndex(
+            (r) => r.semester == sem,
+          );
+          const result = state.students[si].pastResults[ri];
+          let gp = 0,
+            cr = 0;
+          result.subjects.forEach((sub, idx) => {
+            sub.mid1 =
+              parseInt(document.getElementById(`mid1-${idx}`).value) || 0;
+            sub.mid2 =
+              parseInt(document.getElementById(`mid2-${idx}`).value) || 0;
+            sub.internal =
+              parseInt(document.getElementById(`int-${idx}`).value) || 0;
+            sub.external =
+              parseInt(document.getElementById(`ext-${idx}`).value) || 0;
+            sub.total = sub.internal + sub.external;
+            const gi = utils.calculateGrade(sub.total);
+            sub.grade = gi.g;
+            gp += gi.p * sub.credits;
+            cr += sub.credits;
+          });
+          result.sgpa = (gp / cr).toFixed(2);
+          let csum = 0;
+          state.students[si].pastResults.forEach(
+            (r) => (csum += parseFloat(r.sgpa)),
+          );
+          state.students[si].cgpa = (
+            csum / state.students[si].pastResults.length
+          ).toFixed(2);
+          localStorage.setItem("studentsData", JSON.stringify(state.students));
+          ui.closeModal("marks-modal");
+          ui.navigate("teacher-marks");
+          utils.toast("Grades saved!");
+        },
+      };
+
+      /* ── BOOT ── */
+      window.onload = () => {
+        auth.seedData();
+        const s = sessionStorage.getItem("jgs_session");
+        if (s) {
+          state.currentUser = JSON.parse(s);
+          ui.initApp();
+        }
+      };
+    </script>
+  </body>
+</html>
